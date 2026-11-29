@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2e7d32">
+<link rel="icon" href="data:,">
+<title>サンプル資格（防災・安全の基礎） 問題集 復習アプリ（テスト版）</title>
+<style>
+/* ===== 差し替えエリア：テーマ色 =====
+   アクセントカラーを変えるときは、下の変数だけ書き換えれば全体に反映されます。 */
+:root{
+  --accent:#2e7d32;
+  --accent-dark:#1b5e20;
+  --accent-bar:#43a047;
+  --accent-bg:#e8f5e9;
+  --accent-border:#c8e6c9;
+  --accent-soft:#f1f8e9;
+  --accent-why:#33691e;
+  --page-bg:#f1f6f0;
+  --page-photo-bg:#f3f6f1;
+  --cmp-bg:#f6fbf4;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;background:var(--page-bg);color:#222;font-size:17px;line-height:1.6}
+header{background:var(--accent);color:#fff;padding:10px 14px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px}
+header h1{font-size:16px;margin:0;flex:1}
+header button{background:#fff2;color:#fff;border:1px solid #fff8;border-radius:8px;padding:8px 12px;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px #0002}
+h2{font-size:18px;margin:0 0 10px}
+.btn{display:block;width:100%;min-height:52px;padding:12px 14px;margin:8px 0;font-size:17px;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;text-align:center}
+.btn.sec{background:#fff;color:var(--accent)}
+.btn.warn{background:#fff;color:#c62828;border-color:#c62828}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.chlist label{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid #eee;min-height:48px;cursor:pointer}
+.chlist input{width:24px;height:24px;flex:none}
+.chlist .meta{margin-left:auto;font-size:13px;color:#666;white-space:nowrap}
+.opt{display:flex;align-items:center;gap:10px;padding:8px 4px;min-height:44px}
+.opt input{width:22px;height:22px}
+.qmeta{font-size:13px;color:#555;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bar{height:8px;background:#ddd;border-radius:4px;overflow:hidden;margin:6px 0 12px}
+.bar>div{height:100%;background:var(--accent-bar)}
+.qtext{font-size:18px;font-weight:bold;margin:8px 0 12px;white-space:pre-wrap}
+.choice{display:flex;gap:10px;width:100%;text-align:left;min-height:56px;padding:12px;margin:8px 0;font-size:17px;border:2px solid #bbb;border-radius:10px;background:#fff;color:#222;cursor:pointer;line-height:1.5}
+.choice .lt{flex:none;font-weight:bold;width:1.6em;height:1.6em;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.choice.correct{border-color:var(--accent);background:var(--accent-bg)}
+.choice.wrong{border-color:#c62828;background:#ffebee}
+.choice.dim{opacity:.6}
+.fb{padding:12px;border-radius:10px;margin:10px 0;font-weight:bold;font-size:18px}
+.fb.ok{background:var(--accent-bg);color:var(--accent-dark)}.fb.ng{background:#ffebee;color:#b71c1c}
+
+.expl-photo{margin:12px 0 8px;max-width:100%}
+.expl-photo img{width:100%;max-height:440px;object-fit:contain;height:auto;border-radius:12px;border:1px solid var(--accent-border);display:block;background:var(--page-photo-bg);cursor:zoom-in}
+.expl-cap{font-size:15px;color:#222;margin:8px 0 2px;line-height:1.5;font-weight:700}
+.expl-why{font-size:14px;color:var(--accent-why);margin:2px 0 2px;line-height:1.5;background:var(--accent-soft);border-radius:8px;padding:6px 10px}
+.expl-cred{font-size:11px;color:#666;margin:4px 0 8px;line-height:1.4}
+.expl-cred a{color:var(--accent)}
+.phtag{display:inline-block;font-size:11px;background:#fff3e0;color:#e65100;border:1px solid #ffb74d;border-radius:6px;padding:0 6px;margin-left:4px;font-weight:700}
+.gal h3{font-size:16px;margin:0 0 4px;color:var(--accent-dark)}.gal .gd{font-size:13px;color:#555;margin:0 0 6px}
+#lightbox{position:fixed;inset:0;background:#000d;z-index:50;display:flex;align-items:center;justify-content:center;padding:10px}
+#lightbox img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+.credit-list{margin:0;padding-left:1.1em;font-size:12.5px;line-height:1.55;color:#444}.credit-list li{margin:6px 0}
+.cmp{margin:12px 0;padding:10px;background:var(--cmp-bg);border:1px solid var(--accent-border);border-radius:12px}
+.cmp-title{font-weight:700;color:var(--accent-dark);font-size:16px;margin:0 0 8px}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp-card{background:#fff;border:2px solid #dfe6dc;border-radius:10px;padding:6px;min-width:0;display:flex;flex-direction:column}
+.cmp-card.ok{border-color:var(--accent);background:var(--accent-soft)}
+.cmp-h{display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap;font-weight:700;font-size:14px;line-height:1.35;margin-bottom:4px}
+.cmp-lt{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px}
+.cmp-n{flex:1;min-width:0;word-break:break-word}
+.cmp-ok{flex:none;font-size:12px;background:var(--accent);color:#fff;border-radius:6px;padding:1px 6px}
+.cmp-card img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:8px;background:#eef3ec;display:block;cursor:zoom-in}
+.cmp-nop{width:100%;padding:8px 4px;border-radius:8px;background:#f3f3f3;color:#999;font-size:12px;display:flex;align-items:center;justify-content:center}
+.cmp-t{font-size:13px;line-height:1.5;margin:6px 0 2px;color:#333}
+.cmp-cred{font-size:10px;color:#777;margin:2px 0 0;line-height:1.35;word-break:break-word}.cmp-cred a{color:var(--accent)}
+.cmp-co{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;color:#5d4037;background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:0 6px;margin:0 0 3px}
+.cmp-note{font-size:11px;color:#777;margin:6px 0 0}
+.ver{font-size:12px;color:#777;text-align:center;margin:6px 0 14px}
+.expl{white-space:pre-wrap;background:#fafafa;border-left:4px solid #81c784;padding:10px;font-size:16px}
+.hint-box{margin:10px 0;padding:10px 12px;background:#fffde7;border:1px solid #fbc02d;border-left:4px solid #f9a825;border-radius:8px;font-size:15px;line-height:1.55;color:#333}.hint-box .hint-h{font-weight:700;color:#f57f17;margin:0 0 6px;font-size:15px}.hint-box .hint-b{margin:0;white-space:pre-wrap}
+.small{font-size:13px;color:#666}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.stat div{background:var(--accent-soft);border-radius:10px;padding:8px}.stat b{display:block;font-size:22px;color:var(--accent)}
+.big{font-size:40px;font-weight:bold;text-align:center;color:var(--accent);margin:6px 0}
+.rev{border-top:1px solid #eee;padding:8px 0;font-size:15px}
+.rev .ng{color:#c62828;font-weight:bold}.rev .ok{color:var(--accent);font-weight:bold}
+.timer{font-variant-numeric:tabular-nums}
+.hidden{display:none}
+.qtext u,.choice u,.expl u,u.ul{text-decoration:underline;text-decoration-color:#c62828;text-decoration-thickness:3px;text-underline-offset:3px;background:#fff59d;font-weight:700;padding:0 1px;border-radius:2px}
+.expl mark{background:#ffe566;padding:0.08em 0.18em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:inherit}
+.expl mark.ok{background:#a5d6a7}
+.expl mark u{background:transparent;padding:0}
+.expl b{font-weight:700;color:var(--accent-dark)}
+.fb .expl b,.rev .expl b{color:var(--accent-dark)}
+u{text-decoration:underline;text-decoration-color:#c62828;text-decoration-thickness:2.5px;text-underline-offset:3px;background:linear-gradient(transparent 62%,#ffe082 62%);}
+/* 回答前（および模擬試験の採点前）は、問題文・選択肢の下線・強調を出さない */
+.pre-answer .qtext u,.pre-answer .choice u,
+.pre-answer .qtext mark,.pre-answer .choice mark,
+.pre-answer .qtext b,.pre-answer .choice b,
+.pre-answer .qtext em,.pre-answer .choice em,
+.pre-answer u{
+  text-decoration:none !important;
+  background:none !important;
+  font-weight:inherit !important;
+  padding:0 !important;
+  color:inherit !important;
+  border:none !important;
+  border-bottom:none !important;
+}
+.btn.pause{background:#fff;color:#1565c0;border-color:#1565c0}
+.resume{border:2px solid var(--accent)}
+
+
+/* パスワード画面：解除前はアプリ本体を隠す */
+#pwgate{position:fixed;inset:0;z-index:100;background:var(--page-bg);display:flex;align-items:center;justify-content:center;padding:16px}
+#pwgate .pwbox{width:100%;max-width:390px;background:#fff;border-radius:12px;padding:24px 20px;box-shadow:0 1px 3px #0002}
+#pwgate h1{font-size:20px;margin:0 0 12px;color:var(--accent-dark);text-align:center;line-height:1.4}
+#pwgate p{margin:0 0 12px;text-align:center}
+#pwgate input{width:100%;min-height:52px;font-size:18px;padding:12px;border:2px solid #bbb;border-radius:10px;margin:4px 0 8px}
+#pwgate .pwerr{color:#c62828;font-weight:bold;min-height:1.5em;margin:0 0 8px;text-align:center}
+html.pwok #pwgate{display:none}
+html:not(.pwok) header,html:not(.pwok) main,html:not(.pwok) #textref-note{display:none}
+
+.test-badge{display:inline-block;font-size:11px;font-weight:700;line-height:1.4;letter-spacing:.04em;color:#e65100;background:#ffe0b2;border:1px solid #ffb74d;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+header .test-badge{color:#fff;background:#ef6c00;border-color:#ffcc80;flex:none}
+#pwgate h1 .test-badge{display:block;width:fit-content;margin:8px auto 0}
+
+#btnAnalysis{margin-top:10px}
+.an-sort{display:flex;gap:8px;margin:8px 0}
+.an-sort .btn{margin:0;min-height:44px;font-size:15px}
+.an-ch{display:block;width:100%;text-align:left;min-height:52px;padding:10px 12px;margin:8px 0;font-size:15px;line-height:1.45;border:2px solid var(--accent-border);border-radius:10px;background:#fff;color:#222;cursor:pointer}
+.an-ch.weak{border-color:#ef6c00;background:#fff8e1}
+.an-ch:disabled{opacity:.75;cursor:default}
+.an-ch-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:700;font-size:16px}
+.an-weak{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#ef6c00;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.an-nums{font-size:13px;color:#555;margin:4px 0 6px;line-height:1.45}
+.an-bar{height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.an-bar>div{height:100%;background:var(--accent-bar)}
+.an-bar>div.mid{background:#fb8c00}
+.an-bar>div.low{background:#c62828}
+.an-q{display:block;width:100%;text-align:left;min-height:52px;padding:10px 12px;margin:8px 0;font-size:15px;border:2px solid #ddd;border-radius:10px;background:#fff;color:#222;cursor:pointer}
+.an-qid{font-weight:700;color:var(--accent)}
+.an-stem{margin:2px 0 4px;line-height:1.4}
+.an-q .an-meta{font-size:13px;color:#555}
+
+.flag-lab{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 12px;background:#fff8e1;border:1px solid #ffe082;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.4;color:#222}
+.flag-lab input{width:22px;height:22px;flex:none}
+.an-flag{margin-left:6px;font-size:14px}
+
+.mast-lab{background:var(--accent-bg);border-color:#a5d6a7}
+.an-ok{margin-left:6px;font-size:14px}
+.man-row{display:flex;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid #eee;min-height:52px}
+.man-row input{width:22px;height:22px;flex:none}
+.man-row span{flex:1;font-size:14px;line-height:1.4}
+.man-row .man-one{width:auto;flex:none;min-height:40px;margin:0;padding:8px 12px;font-size:15px}
+.man-actions{margin:8px 0}
+
+.hist-top{border:2px solid #ef6c00;background:#fff8e1}
+.hist-filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.hist-filters .btn{margin:0;min-height:40px;flex:1;min-width:30%;font-size:14px;padding:8px 10px}
+.hist-dates{font-size:12px;color:#666;margin-top:2px;line-height:1.45}
+.hist-inc{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px;line-height:1.4}
+.hist-inc input{width:22px;height:22px;flex:none}
+.hist-note{font-size:13px;color:#e65100;margin:4px 0 8px}
+.hist-st{font-weight:700}
+
+.exam-hist .an-qid{font-size:15px;color:#222}
+.exam-ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px solid #eee;font-size:14px;line-height:1.4}
+.exam-ch span:last-child{white-space:nowrap;color:#555}
+.exam-q{margin:8px 0;border:2px solid #ddd;border-radius:10px;background:#fff;overflow:hidden}
+.exam-q.ng{border-color:#ef9a9a}
+.exam-q.ok{border-color:var(--accent-border)}
+.exam-q>summary{cursor:pointer;padding:12px;font-size:15px;line-height:1.45;min-height:52px;list-style:none}
+.exam-q>summary::-webkit-details-marker{display:none}
+.exam-q .exam-body{padding:0 12px 12px}
+.exam-nodetail{background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:12px;color:#555;font-size:14px;line-height:1.5}
+.choice.static{cursor:default}
+
+.intro{padding:12px 16px}
+.intro summary{cursor:pointer;font-size:18px;line-height:1.4}
+.intro-list{margin:8px 0 0;padding-left:1.25em;font-size:14px;color:#333;line-height:1.55}
+.intro-list li{margin:0 0 6px}
+.intro-list li:last-child{margin-bottom:0}
+
+/* 早見表（参考表） */
+.ref-lead{font-size:14px;color:#333;margin:0 0 10px;line-height:1.55}
+.ref-jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.ref-jump a{flex:1;min-width:30%;text-align:center;padding:10px 8px;min-height:44px;border-radius:10px;border:2px solid var(--accent-border);background:var(--accent-soft);color:var(--accent-dark);font-size:14px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.ref-sec{font-size:17px;margin:4px 0 10px;color:var(--accent-dark)}
+.ref-types{display:flex;flex-direction:column;gap:10px}
+.ref-type{border-radius:12px;padding:12px;border:2px solid var(--accent-border);background:#fafdfa}
+.ref-type.warm{border-color:#ef6c00;background:#fff8e1}
+.ref-type.cool{border-color:#1565c0;background:#e3f2fd}
+.ref-type h3{margin:0 0 8px;font-size:16px;line-height:1.35}
+.ref-type dl,.ref-dis dl{margin:0}
+.ref-type dt,.ref-dis dt{font-size:12px;font-weight:700;color:#555;margin:8px 0 2px}
+.ref-type dd,.ref-dis dd{margin:0;font-size:14px;line-height:1.55}
+.ref-memo{margin:8px 0 0;padding:8px 10px;background:#fffde7;border-left:4px solid #f9a825;border-radius:8px;font-size:14px;line-height:1.5}
+.ref-cmp{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:0}
+.ref-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 8px}
+.ref-cmp th,.ref-cmp td{border:1px solid var(--accent-border);padding:8px 8px;vertical-align:top;text-align:left}
+.ref-cmp th{background:var(--accent-bg);color:var(--accent-dark);font-size:12px;white-space:nowrap}
+.ref-cmp th.warm{background:#fff3e0;color:#e65100}
+.ref-cmp th.cool{background:#e3f2fd;color:#1565c0}
+.ref-cmp td:first-child{font-weight:700;background:#fafafa;white-space:nowrap}
+.ref-season{margin:0 0 8px;padding:10px 12px;border:1px solid var(--accent-border);border-radius:10px;background:#fff}
+.ref-season h3{margin:0 0 6px;font-size:15px;color:var(--accent-dark)}
+.ref-season p{margin:0;font-size:14px;line-height:1.55}
+.ref-dis{margin:0 0 10px;padding:12px;border:2px solid #dfe6dc;border-radius:12px;background:#fff}
+.ref-dis h3{margin:0 0 6px;font-size:16px;color:var(--accent-dark);line-height:1.35}
+.ref-tags{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.ref-tags span{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--accent-bg);color:var(--accent);border:1px solid #a5d6a7}
+.ref-tags span.cool{background:#e3f2fd;color:#1565c0;border-color:#90caf9}
+.ref-tags span.both{background:#f3e5f5;color:#6a1b9a;border-color:#ce93d8}
+.ref-tags span.warn{background:#fff3e0;color:#e65100;border-color:#ffb74d}
+.ref-note{font-size:12px;color:#666;margin:12px 0 0;line-height:1.5}
+</style>
+<script>
+/* パスワード解除の先読み（画面のちらつき防止）。
+   APP_CONFIG.passwordHash / storageKeys.pwOk と必ず同じ値にすること。
+   パスワードなしで公開するときは、どちらも空文字のまま。 */
+window.APP_BOOT = {
+  passwordHash: "",
+  pwKey: "quiz_app_template_pw_ok"
+};
+(function(){try{
+  var c=window.APP_BOOT||{};
+  if(!c.passwordHash || localStorage.getItem(c.pwKey)===c.passwordHash)
+    document.documentElement.classList.add('pwok');
+}catch(e){}})();
+</script>
+</head>
+<body>
+<div id="pwgate" role="dialog" aria-labelledby="pwtitle" aria-modal="true">
+<div class="pwbox">
+<h1 id="pwtitle">サンプル資格 復習アプリ<span class="test-badge">テスト版</span></h1>
+<p>パスワードを入れてください</p>
+<form id="pwform" autocomplete="off">
+<input id="pwinput" type="password" inputmode="text" autocomplete="off" aria-label="パスワード" autofocus>
+<p class="pwerr" id="pwerr"></p>
+<button type="submit" class="btn" id="pwbtn">開く</button>
+</form>
+</div>
+</div>
+<header><h1 id="htitle">サンプル資格（防災・安全の基礎） 問題集 <span class="test-badge">テスト版</span></h1><button id="homeBtn" class="hidden" onclick="goHome(true)">ホーム</button></header>
+<main id="app"></main>
+<script>
+
+/* ============================================================
+ * ===== 差し替えエリア：アプリ設定（APP_CONFIG） =====
+ * 新しい問題集を作るときは、まずここを資格名に合わせて書き換えてください。
+ * ============================================================ */
+const APP_CONFIG = {
+  title: "サンプル資格（防災・安全の基礎） 問題集",
+  pwTitle: "サンプル資格 復習アプリ",
+  pageTitle: "サンプル資格（防災・安全の基礎） 問題集 復習アプリ（テスト版）",
+  testBadge: "テスト版",          // 空文字 "" にするとバッジを非表示
+  versionLabel: "共通型サンプル v1.0",
+  changelogTitle: "この型について",
+  changelog: "このファイルは、1つの HTML で動く復習アプリの共通型です。APP_CONFIG・QUESTIONS・CMP・PHOTOS・QPH・PH_TOPICS・refTable を差し替えて、別の問題集を作れます。エンジン（学習・復習・模擬試験・履歴など）は、元のアプリと同じ動きを保っています。",
+
+  /* localStorage のキー。別の問題集では必ず別の名前にして、記録が混ざらないようにする */
+  storageKeys: {
+    quiz: "quiz_app_template_v1",
+    pwOk: "quiz_app_template_pw_ok",
+    introClosed: "quiz_app_template_intro_closed"
+  },
+
+  /* パスワードゲート：空文字 "" のときはゲートを出さない（既定）。
+     有効化するには、パスワードの SHA-256（64桁の16進）を passwordHash に入れる。
+     作り方（パスワードそのものはファイルに書かない）：
+       python3 -c "import hashlib; print(hashlib.sha256('あなたのパスワード'.encode()).hexdigest())"
+     またはブラウザのコンソール：
+       (async()=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('あなたのパスワード'));console.log([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''));})();
+     注意：ハッシュはページのソースから分かるため、このゲートは「カジュアルな訪問者を止める」程度です。 */
+  passwordHash: "",
+
+  examCount: 3,                  // 模擬試験の出題数（問題総数を超える分は切り詰め）
+  // 合格点の判定・表示はありません（元のエンジンと同じ。結果は得点と正答率のみ）。
+  showPrintedPage: true,         // false にすると問題番号横の「（p.ページ）」を出さない
+  showIntro: true,
+  introTitle: "はじめに",
+  introItems: [
+    "途中でやめても大丈夫。「中断して保存」かホームに戻ると、次に開いたとき「続きから再開」できます。",
+    "解いた記録や途中保存は、このスマホのブラウザの中だけに保存されます。ほかの人や作った人には見えません（サーバーには送られません）。",
+    "別のスマホや別のブラウザには引き継がれません。ブラウザの履歴・サイトデータを消すと記録も消えます。",
+    "ホーム画面に追加すると、アプリのようにすぐ開けます（ブラウザのメニュー→「ホーム画面に追加」）。"
+  ],
+  showGallery: true,             // false にするとホームの「写真で学ぼう」カードを隠す
+  galleryTitle: "📷 写真で学ぼう",
+  galleryHomeLead: "マークや道具など、文字だけだと想像しにくいものを、写真とイラストで確認できます。",
+  galleryLead: "文字だけだと想像しにくいものを、写真とイラストで見てみよう。問題の答えには関係しない、基本のイメージ集です。写真をタップすると大きく見られます。",
+  creditsLead: "写真は、自由に使える画像（パブリックドメイン／CC0／CC BY／CC BY-SA）です。各ファイルのライセンスはリンク先のページで確認できます。サンプル画像は説明用の図（SVG）です。",
+  footerNote: "",                // HTML可。空なら画面下の注記を出さない
+
+  /* 早見表。enabled: false にするとホームの入口も画面も出さない */
+  refTable: {
+    enabled: true,
+    title: "🌿 早見表（サンプル）",
+    homeButton: "早見表を見る",
+    homeLead: "警戒レベルと、よく問われる対応のポイントをまとめた見本です。問題を解く前でも、いつでも見られます。",
+    lead: "これは見本の早見表です。新しい問題集では、資格に合わせた表に書き換えてください。",
+    sections: [
+      {
+        id: "refLevels",
+        jump: "警戒レベル",
+        title: "警戒レベルととる行動（見本）",
+        lead: "数字が大きいほど、危険が近づいています（2行の見本）。",
+        table: {
+          headers: ["", {text: "レベル3", class: "warm"}, {text: "レベル4", class: "cool"}],
+          rows: [
+            ["意味", "高齢者等は避難", "全員が安全な場所へ避難"],
+            ["覚え方", "「3は要配慮の人から」", "「4でみんな避難」"]
+          ]
+        },
+        note: "実際の発令名・対象は、お住まいの自治体の案内に従ってください。"
+      }
+    ],
+    note: "早見表に写真は入れていません。sections を増やして、比較表やカードを追加できます。"
+  }
+};
+
+/* デモ用の図（実ファイルは不要。本番では images/ のパス＋ライセンス情報に差し替え） */
+function demoSvg(label, bg, fg){
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420"><rect width="640" height="420" fill="'+bg+'"/><text x="320" y="220" text-anchor="middle" font-size="36" font-family="sans-serif" fill="'+fg+'">'+label+'</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+
+/* ============================================================
+ * ===== 差し替えエリア：問題（QUESTIONS） =====
+ * 必須: id, chapter, chapter_name, number, question, choices(a-dの4つ), answer, explanation, hint
+ * あるとよい: source_page, printed_page, photo
+ * explanation は【根拠】で本文と出典に分ける。出典には <a href="https://..." target="_blank" rel="noopener noreferrer"> が使える。
+ * ヒント・解説では、シャッフル後もずれないよう「Aは〜」「1番」など記号で指さず、語句・名称で書く。
+ * 回答前に見せたくない下線・太字・マークは <u> <b> <mark> で書いてよい（答える前は自動で消える）。
+ * ============================================================ */
+const QUESTIONS = [
+  {
+    id: "1-1",
+    chapter: 1,
+    chapter_name: "災害時の基本行動",
+    number: 1,
+    question: "大きな地震が起きた直後の行動として、<u>誤っている</u>ものはどれか",
+    choices: {
+      a: "机の下などに身を隠し、頭を守る",
+      b: "火を使っていたら、安全を確認してから火を消す",
+      c: "エレベーターを使って、急いで外へ出る",
+      d: "揺れが収まってから、出口のドアを開けて避難路を確保する"
+    },
+    answer: "c",
+    explanation: "誤りは「エレベーターを使って、急いで外へ出る」です。<mark><u>地震の直後はエレベーターを使わない</u></mark>のが原則です。閉じ込めや、地震後の停止のおそれがあります。\n●まずは頭を守り、揺れが収まってから火の始末や出口の確保をします。\n●移動は階段を使い、落ちてくるものや割れたガラスに注意します。\n【根拠】内閣府 防災情報のページ <a href=\"https://www.bousai.go.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">防災に関する普及啓発</a>（地震のときの行動）／見本テキスト p.3",
+    source_page: 4,
+    printed_page: 3,
+    hint: "地震の直後は「エレベーター禁止」。階段でゆっくり。まずは頭を守る。",
+    photo: {
+      src: demoSvg("頭を守る", "#e8f5e9", "#1b5e20"),
+      caption: "見本図：机の下で頭を守る（説明用の図）。",
+      source: "https://www.bousai.go.jp/",
+      site: "説明用サンプル",
+      license: "CC0",
+      lic: "CC0",
+      licurl: "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+      author: "本アプリ（見本図）",
+      why: "地震の直後は、まず落下物から頭を守ることが先です。"
+    }
+  },
+  {
+    id: "1-2",
+    chapter: 1,
+    chapter_name: "災害時の基本行動",
+    number: 2,
+    question: "家庭で備えておく飲料水・食料の目安として、最も適切なものはどれか",
+    choices: {
+      a: "一人あたり1食分あれば足りる",
+      b: "一人あたり最低3日分、できれば1週間分を目安にする",
+      c: "行政の備蓄があるので、家庭では備えなくてよい",
+      d: "水は不要で、食料だけ3日分あればよい"
+    },
+    answer: "b",
+    explanation: "正解は「一人あたり最低3日分、できれば1週間分を目安にする」です。\n●物流が止まることを考え、家庭でも備蓄します。水は飲料・調理用として一人1日3リットルが目安になることが多いです。\n●行政の備蓄だけに頼らず、自分の家でも備えるのが基本です。\n【根拠】内閣府 防災情報のページ <a href=\"https://www.bousai.go.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">防災に関する普及啓発</a>／見本テキスト p.8",
+    source_page: 9,
+    printed_page: 8,
+    hint: "備蓄は「最低3日、できれば7日」。水は一人1日3リットルが目安。"
+    // photo が内容と完全に一致する画像がないときは、このフィールドごと省略する（存在しないパスを書かない）
+  },
+  {
+    id: "2-1",
+    chapter: 2,
+    chapter_name: "火と避難の基礎",
+    number: 1,
+    question: "住宅で使う消火器のうち、油や電気が原因の火にも広く使える一般的な粉末の消火器はどれか",
+    choices: {
+      a: "水消火器",
+      b: "強化液消火器",
+      c: "機械泡消火器",
+      d: "ABC粉末消火器"
+    },
+    answer: "d",
+    explanation: "正解は「ABC粉末消火器」です。普通火災・油火災・電気火災に使える「粉末（ABC）」が、家庭用としてよく置かれます。\n●水や泡は、電気が原因の火には使いません（感電のおそれ）。\n●種類の名前で覚え、記号（a/b/c/d）では指さないこと。\n【根拠】消防庁 <a href=\"https://www.fdma.go.jp/\" target=\"_blank\" rel=\"noopener noreferrer\">消防庁ホームページ</a>／見本テキスト p.15",
+    source_page: 16,
+    printed_page: 15,
+    hint: "家庭の定番は ABC 粉末。水や泡は電気の火には使わない。"
+  }
+];
+
+/* ============================================================
+ * ===== 差し替えエリア：選択肢の見分け方（CMP） =====
+ * キーは問題 id。各要素: c = 元の選択肢記号（answer と同じ 'a'〜'd'）,
+ * t = 見分け方の文, p = PHOTOS のキー または "q:問題id"（その問題の photo を使う）,
+ * pc = カード専用のキャプション（省略可）。
+ * 似た用語が並ぶ問題につける。写真が無い項目は p を省略（「写真なし」と出る）。
+ * ============================================================ */
+const CMP = {
+  "2-1": [
+    {c: "a", t: "水をかけて冷やすタイプ。電気が原因の火には使わない。", p: "ext_water"},
+    {c: "b", t: "水に薬剤を加えた液体。油の火にも使えるが、電気の火には使わない。", p: "ext_liquid"},
+    {c: "c", t: "泡で覆って空気を断つ。油の火向き。電気の火には使わない。", p: "ext_foam"},
+    {c: "d", t: "粉末で空気を断つ。普通・油・電気の火に使える家庭の定番。", p: "ext_abc"}
+  ]
+};
+
+/* ============================================================
+ * ===== 差し替えエリア：写真ライブラリ（PHOTOS）・問題との対応（QPH）・写真で学ぼう（PH_TOPICS） =====
+ * PHOTOS のキーを、QPH[問題id] や CMP の p、PH_TOPICS の k から参照する。
+ * cmpOnly: true の写真は、比較カード専用（日本の写真が無く、撮影国を示す場合など）。
+ * country: 比較カードに「撮影：国名」を出す（日本の写真には書かない）。
+ * 外部ファイルを使うときは、実在するパスだけを src に書く。無いならフィールドごと省く。
+ * ============================================================ */
+const PHOTOS = {
+  ext_water: {
+    src: demoSvg("水", "#e3f2fd", "#1565c0"),
+    caption: "見本図：水消火器（説明用の図）。",
+    why: "水で冷やす。電気が原因の火には使わない。",
+    w: 640, h: 420, kind: "illust",
+    author: "本アプリ（見本図）", lic: "CC0",
+    licurl: "https://creativecommons.org/publicdomain/zero/1.0/deed.ja"
+  },
+  ext_liquid: {
+    src: demoSvg("強化液", "#e8f5e9", "#2e7d32"),
+    caption: "見本図：強化液消火器（説明用の図）。",
+    why: "液体タイプ。電気が原因の火には使わない。",
+    w: 640, h: 420, kind: "illust",
+    author: "本アプリ（見本図）", lic: "CC0",
+    licurl: "https://creativecommons.org/publicdomain/zero/1.0/deed.ja"
+  },
+  ext_foam: {
+    src: demoSvg("泡", "#fff3e0", "#e65100"),
+    caption: "見本図：機械泡消火器（説明用の図）。",
+    why: "泡で空気を断つ。電気が原因の火には使わない。",
+    w: 640, h: 420, kind: "illust",
+    author: "本アプリ（見本図）", lic: "CC0",
+    licurl: "https://creativecommons.org/publicdomain/zero/1.0/deed.ja"
+  },
+  ext_abc: {
+    src: demoSvg("ABC粉末", "#f3e5f5", "#6a1b9a"),
+    caption: "見本図：ABC粉末消火器（説明用の図）。",
+    why: "普通・油・電気の火に使える。家庭用の定番。",
+    w: 640, h: 420, kind: "illust",
+    author: "本アプリ（見本図）", lic: "CC0",
+    licurl: "https://creativecommons.org/publicdomain/zero/1.0/deed.ja"
+  },
+  /* 比較カード専用の外国写真の書き方見本（このサンプルでは未使用）
+  cmpx_foreign_example: {
+    src: demoSvg("参考（海外）", "#eeeeee", "#5d4037"),
+    caption: "見本図（撮影：アメリカ）。日本の写真が無いときだけ使う書き方です。",
+    w: 640, h: 420, kind: "photo",
+    author: "見本", lic: "CC BY 4.0",
+    licurl: "https://creativecommons.org/licenses/by/4.0/",
+    source: "https://example.com/",
+    site: "説明用サンプル",
+    cmpOnly: true,
+    country: "アメリカ"
+  },
+  */
+  evac_sign: {
+    src: demoSvg("非常口", "#e8f5e9", "#1b5e20"),
+    caption: "見本図：非常口のマーク（説明用の図）。",
+    why: "緑の図は「非常口・避難」のサインです。",
+    w: 640, h: 420, kind: "illust",
+    author: "本アプリ（見本図）", lic: "CC0",
+    licurl: "https://creativecommons.org/publicdomain/zero/1.0/deed.ja"
+  }
+};
+
+/* 解説に、問題の photo とは別に PHOTOS の図を足したいときに使う */
+const QPH = {
+  "2-1": ["evac_sign"]
+};
+
+/* ホーム「写真で学ぼう」の見出し。k は PHOTOS のキー。空配列＋ showGallery:false で非表示にもできる */
+const PH_TOPICS = [
+  {t: "🧯 消火器の種類（見本）", d: "水・強化液・泡・ABC粉末のちがい。電気が原因の火に使えるかを覚える。", k: ["ext_water", "ext_liquid", "ext_foam", "ext_abc"]},
+  {t: "🚪 避難のサイン（見本）", d: "非常口など、避難に使うマークのイメージ。", k: ["evac_sign"]}
+];
+
+/* ============================================================
+ * ===== エンジン（原則、ここより下は機能追加が必要なとき以外触らない） =====
+ * ============================================================ */
+/* CHAPTERS は QUESTIONS から自動生成されます。章名を変えるときは各問題の chapter / chapter_name を直してください。 */
+const CHAPTERS = (function(){const m={};QUESTIONS.forEach(q=>{if(!m[q.chapter])m[q.chapter]={no:q.chapter,name:q.chapter_name,count:0};m[q.chapter].count++;});return Object.values(m).sort((a,b)=>a.no-b.no);})();
+const KEY=APP_CONFIG.storageKeys.quiz;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+var store=load(); store.wrong=store.wrong||{}; store.stats=store.stats||{}; store.exams=store.exams||[]; store.sel=store.sel||CHAPTERS.map(c=>c.no); if(store.shuffle===undefined)store.shuffle=true; if(store.shuffleChoices===undefined)store.shuffleChoices=true; store.flagged=store.flagged||{}; store.mastered=store.mastered||{}; store.history=store.history||{}; if(!Array.isArray(store.lastSessionIds))store.lastSessionIds=[]; if(!store.lastSessionIds.length&&store.session&&Array.isArray(store.session.list))store.lastSessionIds=store.session.list.map(it=>it&&it.id).filter(Boolean);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+const byId={};QUESTIONS.forEach(q=>byId[q.id]=q);
+migrateStats();migrateHistory();
+const app=document.getElementById('app');
+var LET=['a','b','c','d'];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function splitExpl(ex){
+  if(!ex)return {body:'',konkyo:''};
+  const i=ex.indexOf('【根拠】');
+  if(i<0)return {body:ex,konkyo:''};
+  return {body:ex.slice(0,i).replace(/\s+$/,''),konkyo:ex.slice(i)};
+}
+function explWithHint(q, order){
+  const sp=splitExpl(q.explanation||'');
+  const body=remapChoiceLetters(sp.body, order);
+  const konkyo=remapChoiceLetters(sp.konkyo, order);
+  let h=`<div class="expl">【解説】\n${fmt(body)}</div>`;
+  h+=hintBlock(q);
+  h+=compareBlock(q, order);
+  if(konkyo)h+=`<div class="expl" style="margin-top:8px">${fmt(konkyo)}</div>`;
+  h+=photoBlock(q);
+  return h;
+}
+/** 選択肢の見分け方（答えたあとだけ）。表示順・表示記号は order に合わせる。 */
+function cmpPhoto(p){
+  if(!p)return null;
+  if(p.indexOf('q:')===0){const q=byId[p.slice(2)];return q&&q.photo&&q.photo.src?Object.assign({kind:'photo'},q.photo):null;}
+  return PHOTOS[p]||null;
+}
+function compareBlock(q, order){
+  const L=CMP[q.id];if(!L)return '';
+  const ord=(order&&order.length)?order:LET.filter(k=>q.choices[k]!=null);
+  const by={};L.forEach(c=>by[c.c]=c);
+  let h='';
+  ord.forEach((k,i)=>{const c=by[k];if(!c)return;const p=cmpPhoto(c.p);const ok=k===q.answer;
+    h+=`<div class="cmp-card${ok?' ok':''}"><div class="cmp-h"><span class="cmp-lt">${LET[i]}</span><span class="cmp-n">${fmtStem(q.choices[k])}</span>${ok?'<span class="cmp-ok">✓ 正解</span>':''}</div>`+
+      (p?(p.country?`<span class="cmp-co">撮影：${esc(p.country)}</span>`:'')+`<img src="${esc(p.src)}" alt="${esc(p.caption||'')}" loading="lazy" decoding="async"${p.w&&p.h?` width="${p.w}" height="${p.h}"`:''}>`:`<div class="cmp-nop">写真なし</div>`)+
+      `<p class="cmp-t"><b>見分け方：</b>${esc(c.t)}</p>`+(p?`<p class="cmp-cred">${esc(c.pc||p.caption||'')}<br>${phCredit(p)}</p>`:'')+`</div>`;});
+  return `<div class="cmp"><div class="cmp-title">🔍 選択肢の見分け方</div><div class="cmp-grid">${h}</div><p class="cmp-note">写真をタップすると大きく見られます。日本の写真が見つからないものだけ、外国の写真を使い「撮影：国名」を書いています。</p></div>`;
+}
+function hintBlock(q){
+  if(!q.hint)return '';
+  return `<div class="hint-box"><div class="hint-h">💡 ポイント・覚え方</div><p class="hint-b">${esc(q.hint)}</p></div>`;
+}
+function phCredit(p){
+  const lic=p.licurl?`<a href="${esc(p.licurl)}" target="_blank" rel="noopener noreferrer">${esc(p.lic)}</a>`:esc(p.lic||'');
+  if(p.kind==='illust')return `イラスト：${esc(p.author)}`;
+  const site=p.site||'Wikimedia Commons';
+  const src=p.source?`<a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">${esc(site)}</a>`:esc(site);
+  return `出典: ${src} — ${esc(p.author||'')}（${lic}）`;
+}
+function phHtml(p){
+  const dim=(p.w&&p.h)?` width="${p.w}" height="${p.h}"`:'';
+  const tag=p.kind==='illust'?'<span class="phtag">イラスト</span>':'';
+  return `<figure class="expl-photo" style="margin-inline:0"><img src="${esc(p.src)}" alt="${esc(p.caption||'')}" loading="lazy" decoding="async"${dim}><figcaption><p class="expl-cap">${esc(p.caption||'')}${tag}</p>${p.why?`<p class="expl-why">💡 ${esc(p.why)}</p>`:''}<p class="expl-cred">${phCredit(p)}</p></figcaption></figure>`;
+}
+/** Photos are shown only inside the post-answer explanation (and the 写真で学ぼう screen). */
+function photoBlock(q){
+  const list=[];
+  if(q.photo&&q.photo.src)list.push(Object.assign({kind:'photo'},q.photo));
+  (QPH[q.id]||[]).forEach(k=>{if(PHOTOS[k])list.push(PHOTOS[k]);});
+  if(!list.length)return '';
+  return `<div class="photo-wrap">${list.map(phHtml).join('')}</div>`;
+}
+function allPhotos(){
+  const seen={},out=[];
+  QUESTIONS.forEach(q=>{if(q.photo&&q.photo.src&&!seen[q.photo.src]){seen[q.photo.src]=1;out.push(Object.assign({kind:'photo'},q.photo));}});
+  Object.keys(PHOTOS).forEach(k=>{const p=PHOTOS[k];if(!seen[p.src]){seen[p.src]=1;out.push(p);}});
+  return out;
+}
+function showGallery(){
+  S=null;clearInterval(window._tm);document.getElementById('homeBtn').classList.remove('hidden');
+  let h=`<div class="card"><h2>${esc(APP_CONFIG.galleryTitle||'📷 写真で学ぼう')}</h2><p class="small">${esc(APP_CONFIG.galleryLead||'文字だけだと想像しにくいものを、写真とイラストで見てみよう。問題の答えには関係しない、基本のイメージ集です。写真をタップすると大きく見られます。')}</p></div>`;
+  PH_TOPICS.forEach(t=>{h+=`<div class="card gal"><h3>${t.t}</h3><p class="gd">${esc(t.d)}</p>${(t.k||[]).map(k=>PHOTOS[k]?phHtml(PHOTOS[k]):'').join('')}</div>`;});
+  h+=`<button class="btn sec" onclick="showCredits()">写真・イラストのクレジットを見る</button><button class="btn" onclick="goHome()">ホームに戻る</button>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+
+/** 早見表（APP_CONFIG.refTable）。enabled が false または未設定のときはホームに戻る。 */
+function showRefTable(){
+  const R=APP_CONFIG.refTable||{};
+  if(R.enabled===false){goHome();return;}
+  S=null;clearInterval(window._tm);document.getElementById('homeBtn').classList.remove('hidden');
+  const sections=R.sections||[];
+  let h=`<div class="card"><h2>${esc(R.title||'早見表')}</h2>`;
+  if(R.lead)h+=`<p class="ref-lead">${esc(R.lead)}</p>`;
+  const jumps=sections.filter(s=>s&&s.id);
+  if(jumps.length){
+    h+=`<nav class="ref-jump">`;
+    jumps.forEach(s=>{h+=`<a href="#${esc(s.id)}">${esc(s.jump||s.title||s.id)}</a>`;});
+    h+=`</nav>`;
+  }
+  h+=`</div>`;
+  sections.forEach(s=>{
+    if(!s)return;
+    h+=`<div class="card"${s.id?` id="${esc(s.id)}"`:''}>`;
+    if(s.title)h+=`<h2 class="ref-sec">${esc(s.title)}</h2>`;
+    if(s.lead)h+=`<p class="ref-lead">${esc(s.lead)}</p>`;
+    if(s.table){
+      const tb=s.table;
+      h+=`<div class="ref-scroll"><table class="ref-cmp"><thead><tr>`;
+      (tb.headers||[]).forEach(hd=>{
+        if(hd==null)return;
+        if(typeof hd==='string')h+=`<th>${esc(hd)}</th>`;
+        else h+=`<th${hd.class?` class="${esc(hd.class)}"`:''}>${esc(hd.text||'')}</th>`;
+      });
+      h+=`</tr></thead><tbody>`;
+      (tb.rows||[]).forEach(row=>{
+        h+=`<tr>`;
+        (row||[]).forEach(cell=>h+=`<td>${esc(cell==null?'':cell)}</td>`);
+        h+=`</tr>`;
+      });
+      h+=`</tbody></table></div>`;
+    }
+    if(s.cards&&s.cards.length){
+      h+=`<div class="ref-types">`;
+      s.cards.forEach(card=>{
+        h+=`<div class="ref-type${card.class?(' '+esc(card.class)):''}">`;
+        if(card.title)h+=`<h3>${esc(card.title)}</h3>`;
+        if(card.dl&&card.dl.length){
+          h+=`<dl>`;
+          card.dl.forEach(item=>{
+            h+=`<dt>${esc(item.dt||'')}</dt><dd${item.memo?' class="ref-memo"':''}>${esc(item.dd||'')}</dd>`;
+          });
+          h+=`</dl>`;
+        }
+        if(card.note)h+=`<p class="ref-note">${esc(card.note)}</p>`;
+        h+=`</div>`;
+      });
+      h+=`</div>`;
+    }
+    if(s.note)h+=`<p class="ref-note">${esc(s.note)}</p>`;
+    h+=`</div>`;
+  });
+  if(R.note)h+=`<p class="ref-note" style="margin:0 12px 12px">${esc(R.note)}</p>`;
+  h+=`<button class="btn" onclick="goHome()">ホームに戻る</button>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+
+function showCredits(){
+  S=null;clearInterval(window._tm);document.getElementById('homeBtn').classList.remove('hidden');
+  const L=allPhotos();const ph=L.filter(p=>p.kind!=='illust'),il=L.filter(p=>p.kind==='illust');
+  const cnt={};ph.forEach(p=>{const k=/^CC BY-SA/.test(p.lic)?'CC BY-SA':/^CC BY/.test(p.lic)?'CC BY':/^CC0/.test(p.lic)?'CC0':'パブリックドメイン（権利なし）';cnt[k]=(cnt[k]||0)+1;});
+  let h=`<div class="card"><h2>写真・イラストのクレジット</h2><p class="small">${esc(APP_CONFIG.creditsLead||'写真は、自由に使える画像（パブリックドメイン／CC0／CC BY／CC BY-SA）です。各ファイルのライセンスはリンク先のページで確認できます。')}</p><p class="small">写真 ${ph.length} 枚（${Object.keys(cnt).map(k=>k+' '+cnt[k]).join('、')}）／ 自作イラスト ${il.length} 枚</p></div>`;
+  h+=`<div class="card"><h2>自作イラスト</h2><ul class="credit-list">${il.map(p=>`<li>${esc(p.caption)}（本アプリ制作）</li>`).join('')}</ul></div>`;
+  h+=`<div class="card"><h2>写真</h2><ul class="credit-list">${ph.map(p=>`<li>${esc(p.caption)}<br>${phCredit(p)}</li>`).join('')}</ul></div>`;
+  h+=`<button class="btn" onclick="goHome()">ホームに戻る</button>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){
+  const t=e.target;
+  if(t&&t.tagName==='IMG'&&t.closest&&(t.closest('.expl-photo')||t.closest('.cmp-card'))){
+    const lb=document.createElement('div');lb.id='lightbox';lb.innerHTML='<img alt="">';lb.firstChild.src=t.src;lb.firstChild.alt=t.alt;
+    lb.onclick=function(){lb.remove();};document.body.appendChild(lb);
+  }
+});
+
+function fmt(s){
+  return esc(s)
+    .replace(/&lt;u&gt;/g,'<u>').replace(/&lt;\/u&gt;/g,'</u>')
+    .replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>')
+    .replace(/&lt;mark&gt;/g,'<mark>').replace(/&lt;mark class=&quot;ok&quot;&gt;/g,'<mark class="ok">').replace(/&lt;\/mark&gt;/g,'</mark>')
+    .replace(/&lt;a href=&quot;(https:\/\/[^&]*?)&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;/g,'<a href="$1" target="_blank" rel="noopener noreferrer">')
+    .replace(/&lt;\/a&gt;/g,'</a>');
+}
+/** Strip answer-revealing markup from stem/choices (shown only in 解説). */
+function stripMarkup(s){
+  return String(s==null?'':s).replace(/<\/?(?:u|b|mark|em|strong|span|font)(?:\s[^>]*)?>/gi,'');
+}
+function fmtStem(s){ return fmt(stripMarkup(s)); }
+/** Map original choice letters in explanation text to shuffled display letters. */
+function remapChoiceLetters(s, order){
+  if(!order) return s;
+  const toDisp={}; order.forEach((orig,i)=>{ toDisp[orig]=LET[i]; });
+  const tags=[];
+  let t=String(s==null?'':s).replace(/<[^>]+>/g,m=>{tags.push(m);return '§T'+ (tags.length-1) +'§';});
+  const hold=L=>'§L'+L+'§';
+  t=t.replace(/(誤りは(?:下線部|太字部分))([a-d])(?=[\.．])/g,(_,p,L)=>p+hold(L));
+  t=t.replace(/(●)([a-d])(?=[\.．])/g,(_,p,L)=>p+hold(L));
+  t=t.replace(/(解答|正解は|正解[：:])([a-d])(?=[\s\.．、。\n]|$)/g,(_,p,L)=>p+hold(L));
+  t=t.replace(/(^|[^a-zA-Z0-9_§])([a-d])(?=[\.．、])/gm,(_,p,L)=>p+hold(L));
+  t=t.replace(/§L([a-d])§/g,(_,L)=>toDisp[L]||L);
+  t=t.replace(/§T(\d+)§/g,(_,i)=>tags[+i]);
+  return t;
+}
+function dispLetter(order, orig){
+  const i=order.indexOf(orig);
+  return i>=0?LET[i]:orig;
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+var S=null; // session
+var SESSION_VER=1;
+function sessionElapsed(){if(!S)return 0;return (S.elapsed||0)+(Date.now()-(S.start||Date.now()));}
+function rememberLastSession(list){
+  const ids=(list||[]).map(it=>it&&(it.id||(it.q&&it.q.id))).filter(Boolean);
+  if(ids.length)store.lastSessionIds=ids;
+}
+function sessionSave(){
+  if(!S||S.done){if(store.session){delete store.session;save();}return;}
+  store.session={v:SESSION_VER,mode:S.mode,title:S.title,i:S.i,correct:S.correct,answered:S.answered,elapsed:sessionElapsed(),list:S.list.map(it=>({id:it.q.id,order:it.order.slice(),picked:it.picked||null}))};
+  rememberLastSession(store.session.list);
+  save();
+}
+function sessionClear(){delete store.session;save();}
+function sessionHas(){const s=store.session;return !!(s&&s.v===SESSION_VER&&Array.isArray(s.list)&&s.list.length);}
+function resumeSession(){
+  const raw=store.session;
+  if(!sessionHas()){alert('保存した途中の学習がありません');goHome();return;}
+  const list=[];
+  for(const it of raw.list){
+    const q=byId[it.id];
+    if(!q){alert('問題データが更新されたため、保存した途中経過を再開できません。最初から始めてください。');sessionClear();goHome();return;}
+    const order=(it.order&&it.order.length)?it.order.slice():LET.slice();
+    list.push({q,order,picked:it.picked||null});
+  }
+  const i=Math.max(0,Math.min(raw.i||0,list.length-1));
+  S={mode:raw.mode,title:raw.title,list,i,correct:raw.correct||0,answered:raw.answered||0,done:false,start:Date.now()-(raw.elapsed||0),elapsed:0};
+  document.getElementById('homeBtn').classList.remove('hidden');
+  render();window.scrollTo(0,0);
+}
+function discardAnd(fn){
+  if(sessionHas()&&!confirm('途中まで保存した学習があります。破棄して新しく始めますか？'))return;
+  sessionClear();
+  fn();
+}
+function pauseAndSave(){sessionSave();goHome();}
+function onLeavePage(){if(S&&!S.done)sessionSave();}
+window.addEventListener('pagehide',onLeavePage);
+window.addEventListener('beforeunload',onLeavePage);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')onLeavePage();});
+
+function chStats(no){let seen=0,ok=0;QUESTIONS.forEach(q=>{if(q.chapter===no){const s=store.stats[q.id];if(s){seen++;if(s.last)ok++;}}});return {seen,ok};}
+function goHome(confirmLeave){
+  if(confirmLeave&&S&&!S.done){
+    sessionSave();
+    if(!confirm('ホームに戻りますか？途中までの進捗は保存されます。「続きから再開」で同じ場所から続けられます。'))return;
+  }
+  if(S&&!S.done)sessionSave();
+  S=null;document.getElementById('homeBtn').classList.add('hidden');clearInterval(window._tm);
+  const wrongN=reviewIds().length;
+  const seen=Object.keys(store.stats).length; const okN=Object.values(store.stats).filter(s=>s.last).length;
+  let h=``;
+  const introKey=APP_CONFIG.storageKeys.introClosed;
+  const introOpen=(()=>{try{return localStorage.getItem(introKey)!=='1';}catch(e){return true;}})();
+  if(APP_CONFIG.showIntro!==false){
+    const items=(APP_CONFIG.introItems||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+    h+=`<div class="card intro" id="introBox"><details id="introDetails"${introOpen?' open':''}><summary><b>${esc(APP_CONFIG.introTitle||'はじめに')}</b></summary><ul class="intro-list">${items}</ul></details></div>`;
+  }
+  if(sessionHas()){
+    const ss=store.session,n=ss.list.length,pos=Math.min((ss.i||0)+1,n);
+    h+=`<div class="card resume" id="resumeBox"><h2>続きから再開</h2><p>「${esc(ss.title||'学習')}」の途中（${ss.answered||0}問回答済み、${pos} / ${n}問目）が保存されています。閉じても、同じ場所・同じ選択肢の並びから再開できます。</p><button class="btn" id="btnResume" onclick="resumeSession()">続きから再開</button><button class="btn sec" id="btnStartOver" onclick="if(confirm('保存した途中経過を破棄しますか？')){sessionClear();goHome();}">最初から</button></div>`;
+  }
+  h+=`<div class="card" id="statsBox"><h2>学習状況</h2><div class="stat"><div><b>${seen}/${QUESTIONS.length}</b>解いた問題</div><div><b>${seen?Math.round(okN/seen*100):0}%</b>直近正答率</div><div><b>${wrongN}</b>要復習</div></div><button class="btn sec" id="btnAnalysis" onclick="showAnalysis()">分析を見る</button><button class="btn sec" id="btnManage" onclick="showManage()">問題の管理（覚えた${masteredIds().length}問）</button><button class="btn sec" id="btnHistTop" onclick="showManage('top')">特によく間違えている問題${topMissedItems().length?`（${topMissedItems().length}問）`:''}</button></div>`;
+  h+=`<div class="card"><h2>章を選択</h2><div class="row"><button class="btn sec" onclick="selAll(true)">全て選択</button><button class="btn sec" onclick="selAll(false)">全て解除</button></div><div class="chlist">`;
+  CHAPTERS.forEach(c=>{const st=chStats(c.no);h+=`<label><input type="checkbox" class="chk" value="${c.no}" ${store.sel.includes(c.no)?'checked':''} onchange="updSel()"><span>${c.no}. ${esc(c.name)}</span><span class="meta">${st.ok}/${c.count}正解</span></label>`;});
+  h+=`</div><button class="btn" id="startBtn" onclick="startPractice()">選択した章を学習する（<span id="selN"></span>問）</button>`;
+  h+=`<button class="btn sec" onclick="startUnseen()">選択章の未回答の問題だけ</button>`;
+  const unasked=unaskedList();
+  h+=`<button class="btn sec" id="btnUnasked" onclick="startUnasked()">前回やらなかった問題を解く（${unasked.list.length}問）</button><p class="small">直前の学習で出た問題以外から出題します。まだ記録がないときは、未回答の問題（なければ全問）から出題します。</p></div>`;
+  h+=`<div class="card"><h2>間違えた問題だけ復習</h2><p class="small">間違えた問題は自動で記録され、復習で正解すると一覧から外れます。正解したあと「復習問題に追加」したものも含みます。</p><button class="btn" ${wrongN?'':'disabled'} onclick="startWrong()">間違えた問題だけ復習（${wrongN}問）</button></div>`;
+  const examN=Math.min(APP_CONFIG.examCount>0?APP_CONFIG.examCount:QUESTIONS.length, QUESTIONS.length);
+  h+=`<div class="card"><h2>${examN}問 模擬試験</h2><p class="small">全${QUESTIONS.length}問からランダムに${examN}問出題。解説は最後にまとめて表示されます。「もう覚えた」にした問題も出ます。</p><button class="btn" onclick="startExam()">模擬試験を開始する</button>`;
+  if(store.exams.length){h+=`<div class="small">過去の結果（タップすると、その回の解説を見られます）：</div>`+examListHtml(5);
+    if(store.exams.length>5)h+=`<button class="btn sec" id="btnExamAll" onclick="showExamList()">模擬試験の履歴をすべて見る（${store.exams.length}回）</button>`;}
+  h+=`</div>`;
+  const RT=APP_CONFIG.refTable;
+  if(RT&&RT.enabled!==false){
+    h+=`<div class="card"><h2>${esc(RT.title||'早見表')}</h2><p class="small">${esc(RT.homeLead||'')}</p><button class="btn" id="btnRefTable" onclick="showRefTable()">${esc(RT.homeButton||'早見表を見る')}</button></div>`;
+  }
+  if(APP_CONFIG.showGallery!==false){
+    h+=`<div class="card"><h2>${esc(APP_CONFIG.galleryTitle||'📷 写真で学ぼう')}</h2><p class="small">${esc(APP_CONFIG.galleryHomeLead||APP_CONFIG.galleryLead||'')}</p><button class="btn" onclick="showGallery()">写真で学ぶ</button><button class="btn sec" onclick="showCredits()">写真・イラストのクレジット</button></div>`;
+  }
+  h+=`<div class="card"><h2>設定</h2>
+<label class="opt"><input type="checkbox" id="optShuf" ${store.shuffle?'checked':''} onchange="store.shuffle=this.checked;save()">出題順をランダムにする</label>
+<label class="opt"><input type="checkbox" id="optShufC" ${store.shuffleChoices?'checked':''} onchange="store.shuffleChoices=this.checked;save()">選択肢をシャッフル</label>
+<p class="small">「選択肢をシャッフル」をオンにすると、毎回 a/b/c/d の位置が入れ替わり、位置だけで答えを覚えにくくなります（既定オン）。</p>
+</div><div class="card"><button class="btn warn" onclick="resetAll()">学習記録をリセット</button><p class="small">記録はこの端末のブラウザ内（localStorage）に保存されます。</p></div>`;
+  if(APP_CONFIG.changelog){
+    h+=`<div class="card"><details><summary><b>${esc(APP_CONFIG.changelogTitle||'更新内容')}</b></summary><p class="small" style="margin-top:8px">${APP_CONFIG.changelog}</p></details></div>`;
+  }
+  if(APP_CONFIG.versionLabel)h+=`<div class="ver">${esc(APP_CONFIG.versionLabel)}</div>`;
+  app.innerHTML=h;updSel();window.scrollTo(0,0);
+  const intro=document.getElementById('introDetails');
+  if(intro)intro.addEventListener('toggle',()=>{try{if(intro.open)localStorage.removeItem(introKey);else localStorage.setItem(introKey,'1');}catch(e){}});
+}
+function selAll(v){document.querySelectorAll('.chk').forEach(c=>c.checked=v);updSel();}
+function updSel(){store.sel=[...document.querySelectorAll('.chk')].filter(c=>c.checked).map(c=>+c.value);save();const n=QUESTIONS.filter(q=>store.sel.includes(q.chapter)&&!isMastered(q.id)).length;document.getElementById('selN').textContent=n;document.getElementById('startBtn').disabled=!n;}
+function resetAll(){if(confirm('学習記録・間違えた問題・模擬試験結果・途中保存をすべて消去しますか？')){store.wrong={};store.stats={};store.exams=[];store.flagged={};store.lastSessionIds=[];store.mastered={};store.history={};sessionClear();goHome();}}
+function begin(list,mode,title,opts){
+  if(mode!=='exam'&&!(opts&&opts.includeMastered))list=list.filter(q=>!isMastered(q.id));
+  if(!list.length){alert(mode==='exam'?'対象の問題がありません':'もう覚えた問題を除くと、出題する問題がありません。「問題の管理」から戻すことができます。');return;}
+  if(mode==='exam'||store.shuffle)list=shuffle(list);
+  S={mode,title,list:list.map(q=>({q,order:store.shuffleChoices?shuffle(LET):LET.slice(),picked:null})),i:0,correct:0,answered:0,done:false,start:Date.now(),elapsed:0};
+  sessionSave();
+  document.getElementById('homeBtn').classList.remove('hidden');render();
+}
+function startPractice(){discardAnd(()=>begin(QUESTIONS.filter(q=>store.sel.includes(q.chapter)),'practice','章別学習'));}
+function startUnseen(){discardAnd(()=>begin(QUESTIONS.filter(q=>store.sel.includes(q.chapter)&&!store.stats[q.id]&&!isMastered(q.id)),'practice','未回答の問題'));}
+function isMastered(id){return !!(store.mastered&&store.mastered[id]);}
+function masteredIds(){return QUESTIONS.filter(q=>isMastered(q.id)).map(q=>q.id);}
+function inReview(id){if(isMastered(id))return false;return !!(store.wrong&&store.wrong[id])||!!(store.flagged&&store.flagged[id]);}
+function reviewIds(){return QUESTIONS.filter(q=>inReview(q.id)).map(q=>q.id);}
+function toggleFlag(id,on){
+  store.flagged=store.flagged||{};
+  if(on){store.flagged[id]=1;if(store.mastered)delete store.mastered[id];const m=document.getElementById('flagMastered');if(m)m.checked=false;}
+  else delete store.flagged[id];
+  save();
+}
+function toggleMastered(id,on){
+  store.mastered=store.mastered||{};
+  store.flagged=store.flagged||{};
+  if(on){store.mastered[id]=1;delete store.flagged[id];if(store.wrong)delete store.wrong[id];const f=document.getElementById('flagReview');if(f)f.checked=false;}
+  else delete store.mastered[id];
+  save();
+}
+function unaskedList(){
+  const last=store.lastSessionIds||[];
+  const notM=q=>!isMastered(q.id);
+  if(!last.length){
+    const unseen=QUESTIONS.filter(q=>!store.stats[q.id]&&notM(q));
+    const all=QUESTIONS.filter(notM);
+    return {fallback:true,list:unseen.length?unseen:(all.length?all:QUESTIONS.slice()),unseen:unseen.length};
+  }
+  const skip=new Set(last);
+  return {fallback:false,list:QUESTIONS.filter(q=>!skip.has(q.id)&&notM(q)),unseen:0};
+}
+function startUnasked(){
+  const u=unaskedList();
+  if(u.fallback){
+    const msg=u.unseen
+      ? '直前の学習で出た問題の記録がまだありません。まだ解いていない問題（'+u.unseen+'問）から出題します。'
+      : '直前の学習で出た問題の記録がまだありません。全問から出題します。';
+    if(!confirm(msg))return;
+  }else if(!u.list.length){
+    alert('前回の学習ですべての問題が出ています。ほかの出題方法を使ってください。');
+    return;
+  }
+  discardAnd(()=>begin(u.list,'practice','前回やらなかった問題'));
+}
+function startWrong(){discardAnd(()=>begin(QUESTIONS.filter(q=>inReview(q.id)),'wrong','間違えた問題の復習'));}
+
+function histMode(){
+  if(!S||!S.mode)return 'practice';
+  if(S.mode==='exam')return 'exam';
+  if(S.mode==='wrong')return 'review';
+  return 'practice';
+}
+function histEntry(id){
+  store.history=store.history||{};
+  if(!store.history[id])store.history[id]={events:[],past:0};
+  return store.history[id];
+}
+function histTotal(id){
+  const h=store.history&&store.history[id];
+  if(!h)return 0;
+  return (h.past||0)+((h.events&&h.events.length)||0);
+}
+function appendHistory(id,mode){
+  const h=histEntry(id);
+  h.events=h.events||[];
+  h.events.push({t:Date.now(),mode:mode||'practice'});
+}
+function migrateHistory(){
+  store.history=store.history||{};
+  let ch=false;
+  QUESTIONS.forEach(q=>{
+    const wc=qWrongCount(store.stats[q.id]);
+    const w=Math.max(wc,Number(store.wrong&&store.wrong[q.id])||0);
+    if(!w)return;
+    const h=histEntry(q.id);
+    const known=(h.past||0)+((h.events&&h.events.length)||0);
+    if(w>known){h.past=(h.past||0)+(w-known);ch=true;}
+  });
+  if(ch)save();
+}
+function histStatus(id){
+  if(isMastered(id))return {k:'mastered',label:'✅覚えた'};
+  if(store.flagged&&store.flagged[id])return {k:'flagged',label:'🔖 復習中'};
+  if(store.wrong&&store.wrong[id])return {k:'review',label:'復習中'};
+  const s=store.stats[id];
+  if(s&&s.last===false)return {k:'review',label:'復習中'};
+  if(s&&s.last)return {k:'overcome',label:'克服済み'};
+  return {k:'overcome',label:'克服済み'};
+}
+function histModeLabel(m){
+  return ({practice:'学習',review:'復習',exam:'模擬試験',past:''}[m]||'');
+}
+function histDates(h){
+  if(!h)return '';
+  const ev=(h.events||[]).filter(e=>e.t);
+  const parts=[];
+  if(h.past)parts.push('日付不明の過去の間違い '+h.past+'回');
+  ev.forEach(e=>{const d=fmtWhen(e.t);const ml=histModeLabel(e.mode);parts.push(d+(ml?'（'+ml+'）':''));});
+  return parts.join('、');
+}
+function historyItems(){
+  migrateHistory();
+  return QUESTIONS.map(q=>{
+    const n=histTotal(q.id);
+    if(n<1)return null;
+    const h=store.history[q.id];
+    const st=histStatus(q.id);
+    const lastT=Math.max(0,...((h.events||[]).map(e=>e.t||0)));
+    const attempts=(store.stats[q.id]&&store.stats[q.id].n)||n;
+    const rate=attempts?n/attempts:1;
+    return {q,n,h,st,lastT,rate,attempts};
+  }).filter(Boolean);
+}
+function topMissedItems(){
+  return historyItems().filter(it=>it.n>=2).sort((a,b)=>b.n-a.n||b.rate-a.rate||b.lastT-a.lastT||a.q.id.localeCompare(b.q.id,undefined,{numeric:true})).slice(0,10);
+}
+function filteredHistoryItems(){
+  let items=historyItems();
+  if(histFilter==='overcome')items=items.filter(it=>it.st.k==='overcome'||it.st.k==='mastered');
+  else if(histFilter==='review')items=items.filter(it=>it.st.k==='review'||it.st.k==='flagged');
+  if(histSort==='recent')items.sort((a,b)=>{
+    if(!!a.lastT!==!!b.lastT)return b.lastT?1:-1;
+    return b.lastT-a.lastT||b.n-a.n||a.q.id.localeCompare(b.q.id,undefined,{numeric:true});
+  });
+  else items.sort((a,b)=>b.n-a.n||b.lastT-a.lastT||a.q.id.localeCompare(b.q.id,undefined,{numeric:true}));
+  return items;
+}
+var histFilter='all',histSort='count',histIncludeMastered=false;
+function setHistFilter(f){histFilter=f;showManage();}
+function setHistSort(s){histSort=s;showManage();}
+function setHistInclude(on){histIncludeMastered=!!on;showManage('stay');}
+function histRow(it,from){
+  const dates=histDates(it.h);
+  const src=from||'hist';
+  return `<button type="button" class="an-q hist-q" data-id="${esc(it.q.id)}" onclick="showHistDetail('${esc(it.q.id)}','${src}')"><span class="an-qid">${esc(it.q.id)}</span>${it.st.k==='mastered'?'<span class="an-ok">✅</span>':''}${it.st.k==='flagged'?'<span class="an-flag">🔖</span>':''}<div class="an-stem">${esc(plainStem(it.q.question,36))}</div><div class="an-meta">間違えた ${it.n}回 / 解いた ${it.attempts}回　<span class="hist-st">${it.st.label}</span></div>${dates?`<div class="hist-dates">${esc(dates)}</div>`:''}</button>`;
+}
+function startHistQuiz(kind){
+  const items=kind==='top'?topMissedItems():filteredHistoryItems();
+  const masteredN=items.filter(it=>isMastered(it.q.id)).length;
+  let list=items.map(it=>it.q);
+  if(!histIncludeMastered)list=list.filter(q=>!isMastered(q.id));
+  if(!list.length){
+    alert(masteredN?'「もう覚えた」にした問題を除くと、出題する問題がありません。「覚えた問題も含める」をオンにするか、「問題の管理」で戻してください。':'出題する問題がありません。');
+    return;
+  }
+  const title=kind==='top'?'特によく間違える問題':'間違えた履歴';
+  discardAnd(()=>begin(list,'wrong',title,histIncludeMastered?{includeMastered:true}:null));
+}
+
+function showManage(focus){
+  const stayY=focus==='stay'?window.scrollY:null;
+  clearInterval(window._tm);
+  document.getElementById('homeBtn').classList.remove('hidden');
+  const ids=masteredIds();
+  let h=`<div id="manageView"><div class="card"><h2>問題の管理</h2><p class="small">「もう覚えた」にした問題は、模擬試験以外の学習・復習には出ません。ここから1問ずつ、またはまとめて戻せます。</p><p>もう覚えた問題：<b id="manageN">${ids.length}</b>問</p>`;
+  if(ids.length){
+    h+=`<div class="row man-actions"><button class="btn sec" id="btnUnmasterSel" onclick="unmasterSelected()">選択した問題を戻す</button><button class="btn warn" id="btnUnmasterAll" onclick="unmasterAll()">すべて戻す</button></div><div id="manageList">`;
+    ids.forEach(id=>{
+      const q=byId[id];
+      h+=`<label class="man-row"><input type="checkbox" class="man-chk" value="${esc(id)}"><span><b>${esc(id)}</b> ${esc(plainStem(q?q.question:'',32))}</span><button type="button" class="btn sec man-one" data-id="${esc(id)}" onclick="event.preventDefault();event.stopPropagation();unmasterOne('${esc(id)}')">戻す</button></label>`;
+    });
+    h+=`</div>`;
+  }else{
+    h+=`<p class="small" id="manageEmpty">いま「もう覚えた」にした問題はありません。</p>`;
+  }
+  h+=`</div>`;
+  const top=topMissedItems();
+  const all=filteredHistoryItems();
+  const inc=histIncludeMastered?'checked':'';
+  h+=`<div class="card hist-top" id="histTop"><h2>特によく間違えている問題</h2><p class="small">履歴で2回以上間違えた問題のうち、回数の多い順に最大10問です。正解や「もう覚えた」にしても、履歴からは消えません。</p>`;
+  if(top.length){
+    const excl=top.filter(it=>isMastered(it.q.id)).length;
+    h+=`<label class="hist-inc"><input type="checkbox" id="histIncludeMastered" ${inc} onchange="setHistInclude(this.checked)">覚えた問題も含める</label>`;
+    if(excl&&!histIncludeMastered)h+=`<p class="hist-note" id="histExclNote">覚えた問題は除外（${excl}問）</p>`;
+    h+=`<button class="btn" id="btnTopMissedQuiz" onclick="startHistQuiz('top')">特によく間違える問題を解く（${histIncludeMastered?top.length:top.length-excl}問）</button>`;
+    h+=`<div id="histTopList">${top.map(it=>histRow(it,'top')).join('')}</div>`;
+  }else{
+    h+=`<p class="small" id="histTopEmpty">2回以上間違えた問題は、まだありません。</p>`;
+  }
+  h+=`</div>`;
+  h+=`<div class="card" id="histAll"><h2>間違えた履歴</h2><p class="small">これまでに一度でも間違えた問題の記録です。あとで正解したり「もう覚えた」にしても残ります。学習記録をリセットしたときだけ消えます。</p>`;
+  h+=`<div class="hist-filters"><button class="btn${histFilter==='all'?'':' sec'}" id="histFAll" onclick="setHistFilter('all')">すべて</button><button class="btn${histFilter==='overcome'?'':' sec'}" id="histFOk" onclick="setHistFilter('overcome')">今は正解できている（克服）</button><button class="btn${histFilter==='review'?'':' sec'}" id="histFRev" onclick="setHistFilter('review')">まだ復習中</button></div>`;
+  h+=`<div class="hist-filters"><button class="btn${histSort==='count'?'':' sec'}" id="histSCount" onclick="setHistSort('count')">回数の多い順</button><button class="btn${histSort==='recent'?'':' sec'}" id="histSRecent" onclick="setHistSort('recent')">新しい順</button></div>`;
+  if(all.length){
+    const excl=all.filter(it=>isMastered(it.q.id)).length;
+    if(excl&&!histIncludeMastered)h+=`<p class="hist-note">まとめて解くときは、覚えた問題は除外（${excl}問）</p>`;
+    h+=`<button class="btn" id="btnHistQuiz" onclick="startHistQuiz('hist')">履歴の問題をまとめて解く（${histIncludeMastered?all.length:all.length-excl}問）</button>`;
+    h+=`<div id="histList">${all.map(it=>histRow(it,'hist')).join('')}</div>`;
+  }else{
+    h+=`<p class="small" id="histEmpty">まだ間違えた履歴はありません。</p>`;
+  }
+  h+=`</div><button class="btn sec" id="manageHome" onclick="goHome()">ホームに戻る</button></div>`;
+  app.innerHTML=h;
+  if(focus==='top'){
+    const el=document.getElementById('histTop');
+    if(el){const y=el.getBoundingClientRect().top+window.scrollY-76;window.scrollTo(0,Math.max(0,y));}
+    else window.scrollTo(0,0);
+  }else if(stayY!=null){window.scrollTo(0,stayY);}
+  else window.scrollTo(0,0);
+}
+
+function unmasterOne(id){toggleMastered(id,false);showManage();}
+function unmasterSelected(){
+  const sel=[...document.querySelectorAll('.man-chk:checked')].map(c=>c.value);
+  if(!sel.length){alert('戻す問題を選んでください。');return;}
+  sel.forEach(id=>toggleMastered(id,false));
+  showManage();
+}
+function unmasterAll(){
+  if(!confirm('「もう覚えた」をすべて解除しますか？学習には、また出題されるようになります。'))return;
+  store.mastered={};save();showManage();
+}
+
+function startExam(){const n=Math.min(APP_CONFIG.examCount>0?APP_CONFIG.examCount:QUESTIONS.length,QUESTIONS.length);discardAnd(()=>begin(shuffle(QUESTIONS).slice(0,n),'exam',n+'問 模擬試験'));}
+function migrateStats(){
+  let ch=false;
+  const ids=new Set(Object.keys(store.stats||{}).concat(Object.keys(store.wrong||{})));
+  ids.forEach(id=>{
+    const w=Number(store.wrong[id])||0;
+    let s=store.stats[id];
+    if(!s){s={n:w||1,ok:0,last:false,wrongCount:w||1};store.stats[id]=s;ch=true;}
+    if(s.n==null){s.n=0;ch=true;}
+    if(s.ok==null){s.ok=0;ch=true;}
+    const derived=Math.max(0,(s.n|0)-(s.ok||0));
+    if(s.wrongCount==null||s.wrongCount<derived){s.wrongCount=derived;ch=true;}
+    if(w>s.wrongCount){s.wrongCount=w;ch=true;}
+    if((s.n|0)<(s.ok|0)+(s.wrongCount|0)){s.n=(s.ok|0)+(s.wrongCount|0);ch=true;}
+  });
+  if(ch)save();
+  migrateHistory();
+}
+function record(q,ok){
+  const s=store.stats[q.id]||{n:0,ok:0,wrongCount:0};
+  s.n=(s.n||0)+1;
+  if(ok)s.ok=(s.ok||0)+1;
+  else s.wrongCount=(s.wrongCount||0)+1;
+  if(s.wrongCount==null)s.wrongCount=Math.max(0,(s.n||0)-(s.ok||0));
+  s.last=ok;
+  s.lastAt=Date.now();
+  store.stats[q.id]=s;
+  if(!ok){store.wrong[q.id]=(store.wrong[q.id]||0)+1;appendHistory(q.id,histMode());}
+  else{delete store.wrong[q.id];if(store.flagged)delete store.flagged[q.id];}
+  save();
+}
+function pageLabel(q){
+  if(!q||APP_CONFIG.showPrintedPage===false)return '';
+  if(q.printed_page==null||q.printed_page==='')return '';
+  return '（p.'+q.printed_page+'）';
+}
+function plainStem(s,max){
+  let t=stripMarkup(s);
+  t=t.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  if(max&&t.length>max)t=t.slice(0,max)+'…';
+  return t;
+}
+function fmtWhen(ts){
+  if(!ts)return '';
+  const d=new Date(ts);
+  if(isNaN(d.getTime()))return '';
+  return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+function qWrongCount(s){
+  if(!s)return 0;
+  if(s.wrongCount!=null)return s.wrongCount|0;
+  return Math.max(0,(s.n||0)-(s.ok||0));
+}
+function chapterAnalysis(no){
+  let seen=0,lastOk=0,lastNg=0,attempts=0,okN=0,wrongN=0,total=0;
+  QUESTIONS.forEach(q=>{
+    if(q.chapter!==no)return;
+    total++;
+    const s=store.stats[q.id];
+    if(!s||!s.n)return;
+    seen++;
+    attempts+=s.n||0;
+    okN+=s.ok||0;
+    wrongN+=qWrongCount(s);
+    if(s.last)lastOk++;else lastNg++;
+  });
+  const mastered=QUESTIONS.filter(q=>q.chapter===no&&isMastered(q.id)).length;
+  const pct=seen?Math.round(lastOk/seen*100):null;
+  return {seen,lastOk,lastNg,attempts,okN,wrongN,pct,total,mastered};
+}
+var anSort='ch';
+function showAnalysis(sort){
+  if(sort)anSort=sort;
+  clearInterval(window._tm);
+  document.getElementById('homeBtn').classList.remove('hidden');
+  const rows=CHAPTERS.map(c=>({c,a:chapterAnalysis(c.no)}));
+  const elig=rows.filter(r=>r.a.seen>=3);
+  const weak=new Set();
+  if(elig.length){
+    const min=Math.min(...elig.map(r=>r.a.pct));
+    if(min<100)elig.filter(r=>r.a.pct===min).forEach(r=>weak.add(r.c.no));
+  }
+  const shown=rows.slice();
+  if(anSort==='pct'){
+    shown.sort((x,y)=>{
+      const ax=x.a.seen>=3?0:x.a.seen>0?1:2;
+      const ay=y.a.seen>=3?0:y.a.seen>0?1:2;
+      if(ax!==ay)return ax-ay;
+      if(!x.a.seen&&!y.a.seen)return x.c.no-y.c.no;
+      if(x.a.pct!==y.a.pct)return x.a.pct-y.a.pct;
+      if(x.a.lastNg!==y.a.lastNg)return y.a.lastNg-x.a.lastNg;
+      return x.c.no-y.c.no;
+    });
+  }
+  let h=`<div id="analysisView"><div class="card"><h2>分析</h2><p class="small an-note">記録はこのスマホのブラウザの中だけに保存されます。ほかの人や作った人には見えません。</p><p class="small an-note">解いた回数と間違えた回数は、この端末に残っている記録から集計しています。最後に解いた日時は、この版より前の記録にはないことがあります。間違えた記録は正解や「もう覚えた」でも消えず、「問題の管理」で見られます。</p><button class="btn sec" id="anHistTop" onclick="showManage('top')">特によく間違えている問題を見る</button></div>`;
+  h+=`<div class="card" id="anChapters"><h2>章ごとの成績</h2><div class="an-sort row"><button class="btn${anSort==='ch'?'':' sec'}" id="anSortCh" onclick="showAnalysis('ch')">章の順</button><button class="btn${anSort==='pct'?'':' sec'}" id="anSortPct" onclick="showAnalysis('pct')">正答率が低い順</button></div>`;
+  shown.forEach(({c,a})=>{
+    const isWeak=weak.has(c.no);
+    const has=a.seen>0;
+    const bar=has?Math.max(0,Math.min(100,a.pct)):0;
+    const cls=bar<50?'low':bar<80?'mid':'';
+    const nums=has?`解いた ${a.seen}問 / ${a.total}問　正解 ${a.lastOk}問　間違い ${a.lastNg}問　正答率 ${a.pct}%`+(a.wrongN?`<br>延べ ${a.wrongN}回間違い`:'')+(a.mastered?`<br>✅ 覚えた ${a.mastered}問`:''):`まだ解いた問題がありません（全${a.total}問）`+(a.mastered?`　✅ 覚えた ${a.mastered}問`:'');
+    h+=`<button type="button" class="an-ch${isWeak?' weak':''}" data-ch="${c.no}" ${has?'':'disabled'} onclick="startChapterWrong(${c.no})"><div class="an-ch-h">${c.no}. ${esc(c.name)}${isWeak?'<span class="an-weak">苦手</span>':''}</div><div class="an-nums">${nums}</div>${has?`<div class="an-bar" aria-hidden="true"><div class="${cls}" style="width:${bar}%"></div></div>`:''}</button>`;
+  });
+  h+=`</div>`;
+  const missed=QUESTIONS.map(q=>{
+    const s=store.stats[q.id];
+    const wc=qWrongCount(s);
+    const fl=!!(store.flagged&&store.flagged[q.id]);
+    const md=isMastered(q.id);
+    if((!s||wc<1)&&!fl&&!md)return null;
+    return {q,s:s||{n:0,last:true},wc:wc||0,n:(s&&s.n)||0,fl,md};
+  }).filter(Boolean).sort((a,b)=>b.wc-a.wc||((b.n?b.wc/b.n:0)-(a.n?a.wc/a.n:0))||b.n-a.n||(b.fl?1:0)-(a.fl?1:0)||(b.md?1:0)-(a.md?1:0)||a.q.id.localeCompare(b.q.id,undefined,{numeric:true}));
+  h+=`<div class="card" id="anMissed"><h2>よく間違える問題</h2>`;
+  if(missed.length){
+    h+=`<button class="btn" id="btnMissedTop" onclick="startMissedTop()">よく間違える問題だけ解く（${missed.length}問）</button>`;
+    missed.forEach(it=>{
+      const last=it.s.last?'⭕ 正解':'❌ 不正解';
+      const when=fmtWhen(it.s.lastAt);
+      const cnt=it.n?`間違えた ${it.wc}回 / 解いた ${it.n}回　`:'';
+      h+=`<button type="button" class="an-q" data-id="${esc(it.q.id)}" onclick="startMissedOne('${esc(it.q.id)}')"><span class="an-qid">${esc(it.q.id)}</span>${it.md?'<span class="an-ok">✅</span>':''}${it.fl?'<span class="an-flag">🔖</span>':''}<div class="an-stem">${esc(plainStem(it.q.question,36))}</div><div class="an-meta">${cnt}直近：${last}${when?'　'+when:''}${it.fl?'　復習に追加':''}${it.md?'　もう覚えた':''}</div></button>`;
+    });
+  }else{
+    h+=`<p class="small" id="anMissedEmpty">まだ間違えた問題の記録がありません。</p><button class="btn" id="btnMissedTop" disabled>よく間違える問題だけ解く</button>`;
+  }
+  h+=`</div><button class="btn sec" id="anHome" onclick="goHome()">ホームに戻る</button></div>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function startChapterWrong(no){
+  const name=(CHAPTERS.find(c=>c.no===no)||{}).name||('第'+no+'章');
+  const cur=QUESTIONS.filter(q=>q.chapter===no&&inReview(q.id));
+  const ever=QUESTIONS.filter(q=>q.chapter===no&&qWrongCount(store.stats[q.id])>0);
+  const list=cur.length?cur:ever;
+  if(!list.length){alert('この章で、間違えた問題の記録がまだありません。');return;}
+  discardAnd(()=>begin(list,'wrong',name+' の間違えた問題'));
+}
+function startMissedOne(id){
+  const q=byId[id];
+  if(!q){alert('問題が見つかりません');return;}
+  discardAnd(()=>begin([q],'practice',id+' の練習',{includeMastered:true}));
+}
+function startMissedTop(){
+  const list=QUESTIONS.filter(q=>qWrongCount(store.stats[q.id])>0);
+  if(!list.length){alert('よく間違える問題の記録がまだありません。');return;}
+  discardAnd(()=>begin(list,'wrong','よく間違える問題'));
+}
+function render(){
+  const it=S.list[S.i],q=it.q,n=S.list.length;
+  const showMark=!!(it.picked&&S.mode!=='exam');
+  const fmtQ=showMark?fmt:fmtStem;
+  let h=`<div class="card${showMark?'':' pre-answer'}"><div class="qmeta"><span>${esc(S.title)}　${S.i+1} / ${n}</span><span>${S.mode==='exam'?'回答済 '+S.answered:'正解 '+S.correct+' / '+S.answered}</span></div>`;
+  if(S.mode==='exam')h+=`<div class="qmeta"><span class="timer" id="tm"></span></div>`;
+  h+=`<div class="bar"><div style="width:${(S.i)/n*100}%"></div></div>`;
+  h+=`<div class="qmeta"><span>第${q.chapter}章 ${esc(q.chapter_name)}</span><span>問題 ${esc(q.id)}${pageLabel(q)}</span></div>`;
+  h+=`<div class="qtext">${fmtQ(q.question)}</div>`;
+  it.order.forEach((k,idx)=>{
+    let cls='choice';
+    if(it.picked&&S.mode!=='exam'){if(k===q.answer)cls+=' correct';else if(k===it.picked)cls+=' wrong';else cls+=' dim';}
+    else if(it.picked&&S.mode==='exam'&&k===it.picked)cls+=' correct';
+    const lab=LET[idx];
+    h+=`<button class="${cls}" ${it.picked&&S.mode!=='exam'?'disabled':''} onclick="pick('${k}')"><span class="lt">${lab}</span><span>${fmtQ(q.choices[k])}</span></button>`;
+  });
+  if(it.picked&&S.mode!=='exam'){
+    const ok=it.picked===q.answer;
+    const ansLab=dispLetter(it.order,q.answer);
+    h+=`<div class="fb ${ok?'ok':'ng'}">${ok?'⭕ 正解！':'❌ 不正解'}　正解：${ansLab}. ${fmtQ(q.choices[q.answer]||'')}</div>`;
+    if(ok){h+=`<label class="flag-lab" id="flagBox"><input type="checkbox" id="flagReview" ${store.flagged&&store.flagged[q.id]?'checked':''} onchange="toggleFlag('${esc(q.id)}',this.checked)">復習問題に追加（自信なし・まぐれ）</label>`;
+    h+=`<label class="flag-lab mast-lab" id="masterBox"><input type="checkbox" id="flagMastered" ${isMastered(q.id)?'checked':''} onchange="toggleMastered('${esc(q.id)}',this.checked)">もう覚えた（学習から外す）</label>`;}
+    if(q.explanation||q.hint)h+=explWithHint(q, it.order);
+  }
+  h+=`<div class="row">`;
+  if(S.i>0)h+=`<button class="btn sec" onclick="move(-1)">← 前へ</button>`;
+  if(S.i<n-1)h+=`<button class="btn${(!it.picked&&S.mode!=='exam')?' sec':''}" onclick="move(1)">${it.picked||S.mode==='exam'?'次へ →':'スキップ →'}</button>`;
+  else h+=`<button class="btn" onclick="finish()">${S.mode==='exam'?'採点する':'結果を見る'}</button>`;
+  h+=`</div><button class="btn pause" id="btnPause" onclick="pauseAndSave()">中断して保存</button></div>`;
+  app.innerHTML=h;
+  if(S.mode==='exam'){clearInterval(window._tm);const f=()=>{const e=document.getElementById('tm');if(!e)return;const s=Math.floor((Date.now()-S.start)/1000);e.textContent='経過時間 '+Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒';};f();window._tm=setInterval(f,1000);}
+}
+function pick(k){
+  const it=S.list[S.i];
+  if(S.mode==='exam'){if(!it.picked)S.answered++;it.picked=k;sessionSave();render();return;}
+  if(it.picked)return;
+  it.picked=k;S.answered++;const ok=k===it.q.answer;if(ok)S.correct++;record(it.q,ok);sessionSave();render();
+  const fb=document.querySelector('.fb');if(fb)fb.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function move(d){S.i=Math.max(0,Math.min(S.list.length-1,S.i+d));sessionSave();render();window.scrollTo(0,0);}
+function finish(){
+  if(S.mode==='exam'){
+    const un=S.list.filter(it=>!it.picked).length;
+    if(un&&!confirm('未回答が'+un+'問あります。採点しますか？'))return;
+    clearInterval(window._tm);
+    S.correct=0;S.list.forEach(it=>{const ok=it.picked===it.q.answer;if(ok)S.correct++;record(it.q,ok);});
+    const d=new Date();
+    store.exams.push({date:d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'),t:Date.now(),score:S.correct,total:S.list.length,elapsed:sessionElapsed(),items:S.list.map(it=>({id:it.q.id,order:it.order.slice(),picked:it.picked||null}))});
+    save();
+    rememberLastSession(S.list);S.done=true;sessionClear();
+    showExamDetail(store.exams.length-1,true);
+    return;
+  }
+  rememberLastSession(S.list);S.done=true;sessionClear();
+  const n=S.list.length,pct=Math.round(S.correct/n*100);
+  let h=`<div class="card"><h2>${esc(S.title)} 結果</h2><div class="big">${S.correct} / ${n}</div><div style="text-align:center">正答率 ${pct}%</div>`;
+  h+=`<button class="btn" onclick="goHome()">ホームに戻る</button>`;
+  const wr=S.list.filter(it=>it.picked!==it.q.answer);
+  if(wr.length)h+=`<button class="btn sec" onclick="retryList()">今回間違えた/未回答の${wr.length}問をもう一度</button>`;
+  h+=`</div><div class="card"><h2>問題ごとの結果</h2>`;
+  S.list.forEach((it,i)=>{const q=it.q,ok=it.picked===q.answer;
+    const pLab=it.picked?dispLetter(it.order,it.picked):null;
+    const aLab=dispLetter(it.order,q.answer);
+    h+=`<div class="rev"><span class="${ok?'ok':'ng'}">${ok?'⭕':'❌'}</span> ${i+1}. [${esc(q.id)}] ${fmt(q.question)}<br>あなた：${pLab?pLab+'. '+fmt(q.choices[it.picked]):'未回答'}<br>正解：<b>${aLab}. ${fmt(q.choices[q.answer]||'')}</b></div>`;
+    if(ok){h+=`<label class="flag-lab"><input type="checkbox" ${store.flagged&&store.flagged[q.id]?'checked':''} onchange="toggleFlag('${esc(q.id)}',this.checked)">復習問題に追加（自信なし・まぐれ）</label>`;
+    h+=`<label class="flag-lab mast-lab"><input type="checkbox" ${isMastered(q.id)?'checked':''} onchange="toggleMastered('${esc(q.id)}',this.checked)">もう覚えた（学習から外す）</label>`;}});
+  h+=`</div>`;app.innerHTML=h;window.scrollTo(0,0);
+}
+function retryList(){const l=S.list.filter(it=>it.picked!==it.q.answer).map(it=>it.q);begin(l,'wrong','やり直し');}
+function retryExam(idx){
+  const e=store.exams[idx];
+  if(!examHasDetail(e)){alert('この回は詳細が保存されていません');return;}
+  const list=examResolved(e).filter(it=>it.q&&it.picked!==it.q.answer).map(it=>it.q);
+  if(!list.length){alert('間違えた問題はありません');return;}
+  discardAnd(()=>begin(list,'wrong','やり直し'));
+}
+function fmtElapsed(ms){
+  const s=Math.max(0,Math.round((ms||0)/1000));
+  return Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒';
+}
+function examHasDetail(e){return !!(e&&Array.isArray(e.items)&&e.items.length);}
+function examResolved(e){
+  return (e.items||[]).map((it,i)=>{
+    const q=byId[it.id];
+    const order=(it.order&&it.order.length)?it.order.slice():LET.slice();
+    return {i,id:it.id,q,order,picked:it.picked||null,ok:!!(q&&it.picked===q.answer)};
+  });
+}
+function examChapters(items){
+  const map=new Map();
+  items.forEach(it=>{
+    if(!it.q)return;
+    const no=it.q.chapter;
+    if(!map.has(no))map.set(no,{no,name:it.q.chapter_name,ok:0,n:0});
+    const c=map.get(no);c.n++;if(it.ok)c.ok++;
+  });
+  return [...map.values()].sort((a,b)=>a.no-b.no);
+}
+function examListHtml(limit){
+  const arr=store.exams.map((e,i)=>({e,i})).reverse();
+  const shown=limit?arr.slice(0,limit):arr;
+  return shown.map(({e,i})=>{
+    const pct=Math.round(e.score/e.total*100);
+    const time=e.elapsed!=null?'　'+fmtElapsed(e.elapsed):'';
+    const nod=examHasDetail(e)?'':'　詳細なし';
+    return `<button type="button" class="an-q exam-hist" data-idx="${i}" onclick="showExamDetail(${i})"><div class="an-qid">${esc(e.date)}</div><div class="an-meta"><b>${e.score}/${e.total}</b>（${pct}%）${time}${nod}</div></button>`;
+  }).join('');
+}
+function showExamList(){
+  clearInterval(window._tm);
+  document.getElementById('homeBtn').classList.remove('hidden');
+  let h=`<div id="examListView"><div class="card"><h2>模擬試験の履歴</h2><p class="small">回数をタップすると、その回の結果と間違えた問題の解説を見られます。</p>`;
+  h+=examListHtml();
+  h+=`<button class="btn sec" onclick="goHome()">ホームに戻る</button></div></div>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function renderChoicesReview(q,order,picked){
+  order=(order&&order.length)?order:LET.slice();
+  let h='';
+  order.forEach((k,idx)=>{
+    let cls='choice static';
+    if(k===q.answer)cls+=' correct';
+    else if(picked&&k===picked)cls+=' wrong';
+    else cls+=' dim';
+    h+=`<div class="${cls}"><span class="lt">${LET[idx]}</span><span>${fmt(q.choices[k]||'')}</span></div>`;
+  });
+  return h;
+}
+function renderQuestionReview(q,order,picked,opts){
+  const showPick=!(opts&&opts.noPick);
+  const ok=showPick&&picked===q.answer;
+  const aLab=dispLetter(order,q.answer);
+  let h=`<div class="qmeta"><span>第${q.chapter}章 ${esc(q.chapter_name)}</span><span>問題 ${esc(q.id)}${pageLabel(q)}</span></div>`;
+  h+=`<div class="qtext">${fmt(q.question)}</div>`;
+  h+=renderChoicesReview(q,order,showPick?picked:null);
+  if(showPick){
+    const pLab=picked?dispLetter(order,picked):null;
+    h+=`<div class="fb ${ok?'ok':'ng'}">${ok?'⭕ 正解':'❌ 不正解'}　あなた：${pLab?pLab+'. '+fmt(q.choices[picked]||''):'未回答'}<br>正解：${aLab}. ${fmt(q.choices[q.answer]||'')}</div>`;
+  }else{
+    h+=`<div class="fb ok">正解：${aLab}. ${fmt(q.choices[q.answer]||'')}</div>`;
+  }
+  if(q.explanation||q.hint)h+=explWithHint(q,order);
+  return h;
+}
+var examDetailIdx=null,examWrongOnly=true,examDetailFresh=false;
+function setExamWrongOnly(on){examWrongOnly=!!on;showExamDetail(examDetailIdx,'stay');}
+function showExamDetail(idx,fresh){
+  const e=store.exams[idx];
+  if(!e){alert('その回の記録が見つかりません');goHome();return;}
+  examDetailIdx=idx;
+  if(fresh!=='stay'){examWrongOnly=true;examDetailFresh=!!fresh;}
+  clearInterval(window._tm);
+  document.getElementById('homeBtn').classList.remove('hidden');
+  const n=e.total,pct=Math.round(e.score/n*100);
+  let h=`<div id="examDetailView"><div class="card"><h2>模擬試験の結果</h2><p class="small">${esc(e.date)}</p><div class="big">${e.score} / ${n}</div><div style="text-align:center">正答率 ${pct}%${e.elapsed!=null?'　経過時間 '+fmtElapsed(e.elapsed):''}</div>`;
+  h+=`<button class="btn" onclick="goHome()">ホームに戻る</button>`;
+  if(examHasDetail(e)){
+    const items=examResolved(e);
+    const wr=items.filter(it=>!it.ok);
+    if(wr.length)h+=`<button class="btn sec" id="btnRetryExam" onclick="retryExam(${idx})">今回間違えた/未回答の${wr.length}問をもう一度</button>`;
+    h+=`</div>`;
+    const chs=examChapters(items);
+    if(chs.length){
+      h+=`<div class="card" id="examChCard"><h2>章ごとの内訳</h2>`;
+      chs.forEach(c=>{
+        const p=c.n?Math.round(c.ok/c.n*100):0;
+        h+=`<div class="exam-ch"><span>第${c.no}章 ${esc(c.name)}</span><span>${c.ok}/${c.n}（${p}%）</span></div>`;
+      });
+      h+=`</div>`;
+    }
+    const shown=examWrongOnly?wr:items;
+    h+=`<div class="card" id="examQCard"><h2>${examWrongOnly?'間違えた問題':'問題ごとの結果'}</h2>`;
+    h+=`<label class="hist-inc"><input type="checkbox" id="examWrongOnly" ${examWrongOnly?'checked':''} onchange="setExamWrongOnly(this.checked)">間違えた問題だけ</label>`;
+    h+=`<p class="small">${examWrongOnly?('間違えた/未回答 '+wr.length+'問'):('全'+items.length+'問（うち間違い '+wr.length+'問）')}</p>`;
+    if(!shown.length)h+=`<p class="small">表示する問題はありません。</p>`;
+    shown.forEach(it=>{
+      if(!it.q){h+=`<div class="rev">❌ ${it.i+1}. [${esc(it.id)}] 問題データが更新されたため、表示できません。</div>`;return;}
+      const q=it.q,ok=it.ok;
+      h+=`<details class="exam-q ${ok?'ok':'ng'}" data-id="${esc(q.id)}"><summary><span class="${ok?'ok':'ng'}">${ok?'⭕':'❌'}</span> ${it.i+1}. [${esc(q.id)}] ${esc(plainStem(q.question,36))}</summary><div class="exam-body">`;
+      h+=renderQuestionReview(q,it.order,it.picked);
+      if(ok){h+=`<label class="flag-lab"><input type="checkbox" ${store.flagged&&store.flagged[q.id]?'checked':''} onchange="toggleFlag('${esc(q.id)}',this.checked)">復習問題に追加（自信なし・まぐれ）</label>`;
+      h+=`<label class="flag-lab mast-lab"><input type="checkbox" ${isMastered(q.id)?'checked':''} onchange="toggleMastered('${esc(q.id)}',this.checked)">もう覚えた（学習から外す）</label>`;}
+      h+=`</div></details>`;
+    });
+    if(examWrongOnly){
+      const oks=items.filter(it=>it.ok&&it.q);
+      if(oks.length){
+        h+=`</div><div class="card" id="examOkFlags"><h2>正解した問題</h2><p class="small">自信がなかったものや、もう覚えたものは、ここで記録できます。</p>`;
+        oks.forEach(it=>{
+          const q=it.q;
+          h+=`<div class="rev"><span class="ok">⭕</span> ${it.i+1}. [${esc(q.id)}] ${esc(plainStem(q.question,32))}</div>`;
+          h+=`<label class="flag-lab"><input type="checkbox" ${store.flagged&&store.flagged[q.id]?'checked':''} onchange="toggleFlag('${esc(q.id)}',this.checked)">復習問題に追加（自信なし・まぐれ）</label>`;
+          h+=`<label class="flag-lab mast-lab"><input type="checkbox" ${isMastered(q.id)?'checked':''} onchange="toggleMastered('${esc(q.id)}',this.checked)">もう覚えた（学習から外す）</label>`;
+        });
+      }
+    }
+    h+=`</div>`;
+  }else{
+    h+=`</div><div class="card"><p class="exam-nodetail" id="examNoDetail">この回は詳細が保存されていません。これから受験する模擬試験から、問題ごとの解説を保存します。</p></div>`;
+  }
+  h+=`</div>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+var histDetailFrom='hist';
+function showHistDetail(id,from){
+  const q=byId[id];
+  if(!q){alert('問題が見つかりません');return;}
+  histDetailFrom=from||'hist';
+  clearInterval(window._tm);
+  document.getElementById('homeBtn').classList.remove('hidden');
+  const n=histTotal(id);
+  const attempts=(store.stats[id]&&store.stats[id].n)||0;
+  const st=histStatus(id);
+  const dates=histDates(store.history[id]||{events:[],past:0});
+  let h=`<div id="histDetailView" class="card"><h2>問題 ${esc(q.id)}</h2>`;
+  h+=`<p class="an-meta">間違えた ${n}回 / 解いた ${attempts}回　<span class="hist-st">${st.label}</span></p>`;
+  if(dates)h+=`<div class="hist-dates" id="histDetailDates">${esc(dates)}</div>`;
+  h+=`<button class="btn" id="btnHistSolve" onclick="startMissedOne('${esc(q.id)}')">この問題を解く</button>`;
+  h+=`<button class="btn sec" id="btnHistDetailBack" onclick="showManage(${histDetailFrom==='top'?'\'top\'':''})">履歴に戻る</button>`;
+  h+=renderQuestionReview(q,LET.slice(),null,{noPick:true});
+  h+=`</div>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+const PW_HASH=APP_CONFIG.passwordHash||'';
+const PW_KEY=APP_CONFIG.storageKeys.pwOk;
+function sha256js(msg){
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  function rotr(n,x){return (x>>>n)|(x<<(32-n));}
+  const bytes=[];
+  for(const ch of unescape(encodeURIComponent(msg))) bytes.push(ch.charCodeAt(0));
+  const l=bytes.length;
+  bytes.push(0x80);
+  while(bytes.length%64!==56) bytes.push(0);
+  const bitLenHi=Math.floor(l/Math.pow(2,29));
+  const bitLenLo=(l*8)>>>0;
+  bytes.push((bitLenHi>>>24)&255,(bitLenHi>>>16)&255,(bitLenHi>>>8)&255,bitLenHi&255);
+  bytes.push((bitLenLo>>>24)&255,(bitLenLo>>>16)&255,(bitLenLo>>>8)&255,bitLenLo&255);
+  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  const w=new Array(64);
+  for(let i=0;i<bytes.length;i+=64){
+    for(let j=0;j<16;j++){const o=i+j*4;w[j]=(bytes[o]<<24)|(bytes[o+1]<<16)|(bytes[o+2]<<8)|bytes[o+3];}
+    for(let j=16;j<64;j++){
+      const s0=rotr(7,w[j-15])^rotr(18,w[j-15])^(w[j-15]>>>3);
+      const s1=rotr(17,w[j-2])^rotr(19,w[j-2])^(w[j-2]>>>10);
+      w[j]=(w[j-16]+s0+w[j-7]+s1)|0;
+    }
+    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+    for(let j=0;j<64;j++){
+      const S1=rotr(6,e)^rotr(11,e)^rotr(25,e);
+      const ch=(e&f)^(~e&g);
+      const t1=(h+S1+ch+K[j]+w[j])|0;
+      const S0=rotr(2,a)^rotr(13,a)^rotr(22,a);
+      const maj=(a&b)^(a&c)^(b&c);
+      const t2=(S0+maj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+    }
+    h0=(h0+a)|0;h1=(h1+b)|0;h2=(h2+c)|0;h3=(h3+d)|0;h4=(h4+e)|0;h5=(h5+f)|0;h6=(h6+g)|0;h7=(h7+h)|0;
+  }
+  function hex(n){return (n>>>0).toString(16).padStart(8,'0');}
+  return hex(h0)+hex(h1)+hex(h2)+hex(h3)+hex(h4)+hex(h5)+hex(h6)+hex(h7);
+}
+function sha256hex(str){
+  if(window.crypto&&crypto.subtle){
+    return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join(''));
+  }
+  return Promise.resolve(sha256js(str));
+}
+function unlockApp(){
+  try{localStorage.setItem(PW_KEY,PW_HASH);}catch(e){}
+  document.documentElement.classList.add('pwok');
+  goHome();
+}
+function alreadyUnlocked(){
+  try{return localStorage.getItem(PW_KEY)===PW_HASH;}catch(e){return false;}
+}
+function applyChrome(){
+  const badge=APP_CONFIG.testBadge?`<span class="test-badge">${esc(APP_CONFIG.testBadge)}</span>`:'';
+  const title=APP_CONFIG.title||'問題集';
+  document.title=APP_CONFIG.pageTitle||(title+(APP_CONFIG.testBadge?(' 復習アプリ（'+APP_CONFIG.testBadge+'）'):' 復習アプリ'));
+  const ht=document.getElementById('htitle');
+  if(ht)ht.innerHTML=esc(title)+(badge?(' '+badge):'');
+  const pt=document.getElementById('pwtitle');
+  if(pt)pt.innerHTML=esc(APP_CONFIG.pwTitle||title)+badge;
+  const note=document.getElementById('textref-note');
+  if(note){
+    if(APP_CONFIG.footerNote){note.innerHTML=APP_CONFIG.footerNote;note.hidden=false;}
+    else{note.innerHTML='';note.hidden=true;}
+  }
+}
+function initPwGate(){
+  applyChrome();
+  if(!PW_HASH){
+    document.documentElement.classList.add('pwok');
+    goHome();
+    return;
+  }
+  if(alreadyUnlocked()){
+    document.documentElement.classList.add('pwok');
+    goHome();
+    return;
+  }
+  const form=document.getElementById('pwform');
+  const input=document.getElementById('pwinput');
+  const err=document.getElementById('pwerr');
+  form.addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    const h=await sha256hex(input.value||'');
+    if(h===PW_HASH){err.textContent='';unlockApp();}
+    else{err.textContent='パスワードが違います';input.focus();input.select();}
+  });
+  input.focus();
+}
+initPwGate();
+</script>
+<div id="textref-note" hidden style="margin:16px 0;padding:12px 14px;background:#fff8e1;border:1px solid #ffe082;border-radius:8px;font-size:13px;line-height:1.55;color:#555"></div>
+</body>
+</html>
