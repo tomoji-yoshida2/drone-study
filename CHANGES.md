@@ -1,5 +1,13 @@
 # 変更履歴
 
+## after-pw（2026-11-29）簡易パスワードゲートを有効化・公開
+
+タグ：`before-pw` → `after-pw`
+- `APP_CONFIG.passwordHash` と `<head>` の `APP_BOOT.passwordHash` に同じ SHA-256 ハッシュを設定（パスワード文字列はどこにも書いていない）。
+- `noindex,nofollow` を維持。
+- `tools/` と `shots/` を `.gitignore` に入れ、公開リポジトリから外した。
+- GitHub Pages（main / ルート）で公開。
+
 ## after-port（2026-11-29）旧ドローンアプリ221問をこの型へ移植
 
 タグ：`before-port`（テンプレートをそのままコピー）→ `after-port`（完成）

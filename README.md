@@ -4,8 +4,9 @@
 
 - 本体：`index.html`（ブラウザで開くだけで動く。ビルド不要）
 - 記録：その端末の localStorage のみ（キー `drone_quiz_v1` / `drone_pw_ok` / `drone_intro_closed`）
-- パスワード：なし（`passwordHash: ""`）
-- 未公開：GitHub リポジトリも Pages もまだ作っていません
+- パスワード：簡易パスワードゲートあり（SHA-256 ハッシュで照合。パスワード自体はここには書きません）。ソースを読める人は通れるので、カジュアルな訪問者を止める程度です
+- 公開：https://tomoji-yoshida2.github.io/drone-study/ （GitHub Pages、`noindex,nofollow`）
+- `tools/`（作り直し用スクリプト）と `shots/`（確認画面）は手元だけに置き、リポジトリには入れていません。作り直すときは `DRONE_PW_HASH=<ハッシュ> python3 tools/build.py`
 
 ## 作り直し方
 
@@ -21,4 +22,5 @@ python3 tools/verify.py          # 390×844 の Playwright 確認（shots/ に�
 ## 元に戻す
 
 - テンプレートそのままの状態：`git checkout before-port -- index.html`
-- 移植後：`git checkout after-port -- index.html`
+- 移植後（パスワードなし）：`git checkout after-port -- index.html`
+- パスワード付き：`git checkout after-pw -- index.html`
