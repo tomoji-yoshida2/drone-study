@@ -5132,9 +5132,9 @@ function _stkTxSvg(id, mode){
     h+=`<line x1="${cx}" y1="${cy-16}" x2="${cx}" y2="${cy+16}" stroke="#cfd8dc" stroke-width="1"/>`;
     const rays=[
       {k:'u',x1:cx,y1:cy-r-2,x2:cx,y2:cy-r-30,nx:cx,ny:cy-r-52,sx:cx,sy:cy-r-40,anchor:'middle'},
-      {k:'d',x1:cx,y1:cy+r+2,x2:cx,y2:cy+r+30,nx:cx,ny:cy+r+44,sx:cx,sy:cy+r+56,anchor:'middle'},
-      {k:'l',x1:cx-r-2,y1:cy,x2:cx-r-28,y2:cy,nx:side==='L'?8:cx-r-16,ny:cy-11,sx:side==='L'?8:cx-r-16,sy:cy+12,anchor:side==='L'?'start':'middle'},
-      {k:'r',x1:cx+r+2,y1:cy,x2:cx+r+28,y2:cy,nx:side==='R'?352:cx+r+16,ny:cy-11,sx:side==='R'?352:cx+r+16,sy:cy+12,anchor:side==='R'?'end':'middle'}
+      {k:'d',x1:cx,y1:cy+r+2,x2:cx,y2:cy+r+30,nx:cx,ny:cy+r+50,sx:cx,sy:cy+r+62,anchor:'middle'},
+      {k:'l',x1:cx-r-2,y1:cy,x2:cx-r-28,y2:cy,nx:side==='L'?8:cx-r-16,ny:cy-16,sx:side==='L'?8:cx-r-28,sy:cy+24,anchor:side==='L'?'start':'middle'},
+      {k:'r',x1:cx+r+2,y1:cy,x2:cx+r+28,y2:cy,nx:side==='R'?352:cx+r+16,ny:cy-16,sx:side==='R'?352:cx+r+28,sy:cy+24,anchor:side==='R'?'end':'middle'}
     ];
     rays.forEach(a=>{
       const m=map[a.k];
