@@ -257,6 +257,18 @@ header .test-badge{color:#fff;background:#ef6c00;border-color:#ffcc80;flex:none}
 .stick-expl .stick-h{margin:0 0 6px;font-size:16px;font-weight:700;color:var(--accent-dark);line-height:1.35}
 .stick-expl .stick-lead{margin:0 0 8px;font-size:13px;line-height:1.5;color:#333}
 .card[id],.stick-expl{scroll-margin-top:64px}
+/* 図解7種（気象・禁止法・電波・マルチローター・バッテリー・向かい風・模型航空機）。stick-* の見た目を流用 */
+.dg-tabs{flex-wrap:wrap}
+.dg-tab{flex:1 1 40%;font-size:13px}
+.dg-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 0}
+.dg-cell{margin:0;padding:6px 8px;border-radius:8px;border:1px solid #e0e0e0;background:#fff;font-size:12px;line-height:1.5;min-width:0;word-break:break-word}
+.dg-cell b{display:block;font-size:13px;margin:0 0 2px}
+.dg-cell.blu{border-color:#90caf9;background:#e3f2fd}
+.dg-cell.org{border-color:#ffcc80;background:#fff3e0}
+.dg-cell.red{border-color:#ef9a9a;background:#ffebee}
+.dg-note{margin:8px 0 0;font-size:12px;line-height:1.55;color:#444}
+.dg-tbl{font-size:12px}
+.dg-tbl td,.dg-tbl th{padding:5px 6px}
 
 </style>
 <script>
@@ -334,7 +346,7 @@ const APP_CONFIG = {
   "enabled": true,
   "title": "🛩️ 早見表（二等学科の要点）",
   "homeButton": "早見表を見る",
-  "homeLead": "飛行カテゴリー、特定飛行、覚えたい数字・期間、事故と重大インシデント、罰則、操縦の図解を、教則第5版からまとめました。問題を解く前でも見られます。",
+  "homeLead": "飛行カテゴリー、特定飛行、覚えたい数字・期間、事故と重大インシデント、罰則、操縦の図解、気象・禁止法・電波・マルチローター・バッテリー・向かい風・模型航空機の図解を、教則第5版からまとめました。問題を解く前でも見られます。",
   "lead": "国土交通省「無人航空機の飛行の安全に関する教則（第5版）」の記載だけでまとめています。ページは教則の本文ページです。",
   "sections": [
    {
@@ -647,6 +659,55 @@ const APP_CONFIG = {
     "title": "🕹️ 操縦の図解（スティックと機体の動き）",
     "lead": "送信機の左右スティックと、回転翼（マルチローター）の動きです。モード2とモード1を切り替えられます。",
     "render": "sticks"
+   },
+   {
+    "id": "ref-dg-weather",
+    "jump": "気象",
+    "title": "🌦️ 気象の対比図（前線・雲・局地風・高低気圧）",
+    "lead": "前線、雲と降水、海陸風・山谷風、高気圧・低気圧を、対にして比べます。",
+    "render": "dg-weather"
+   },
+   {
+    "id": "ref-dg-zone",
+    "jump": "禁止法ゾーン",
+    "title": "🏛️ 小型無人機等飛行禁止法のゾーン図",
+    "lead": "レッド・ゾーンとイエロー・ゾーン、例外と通報です。",
+    "render": "dg-zone"
+   },
+   {
+    "id": "ref-dg-radio",
+    "jump": "電波",
+    "title": "📡 電波の性質と免許",
+    "lead": "電波は距離・障害物・反射で弱まったり遅れたりします。免許・資格の要否もまとめました。",
+    "render": "dg-radio"
+   },
+   {
+    "id": "ref-dg-multi",
+    "jump": "マルチローター",
+    "title": "🚁 マルチローターの移動",
+    "lead": "ローターの回転数と機体の傾き・進む向きの関係です。",
+    "render": "dg-multi"
+   },
+   {
+    "id": "ref-dg-battery",
+    "jump": "バッテリー",
+    "title": "🔋 バッテリーの単位と保管",
+    "lead": "V・W・Ah・Whの求め方、セル電圧、保管の目安です。",
+    "render": "dg-battery"
+   },
+   {
+    "id": "ref-dg-wind",
+    "jump": "向かい風",
+    "title": "🛫 飛行機の向かい風離着陸",
+    "lead": "飛行機（固定翼）の離着陸の向きです。",
+    "render": "dg-wind"
+   },
+   {
+    "id": "ref-dg-model",
+    "jump": "模型航空機",
+    "title": "✈️ 模型航空機と無人航空機の空域",
+    "lead": "100g未満（模型航空機）と100g以上（無人航空機）の空域の規制の違いです。",
+    "render": "dg-model"
    }
   ],
   "note": "細かな条件や最新の運用は、教則と国土交通省の案内で確認してください。"
@@ -5075,7 +5136,430 @@ function explWithHint(q, order){
   if(konkyo)h+=`<div class="expl" style="margin-top:8px">${fmt(konkyo)}</div>`;
   h+=photoBlock(q);
   h+=stickExplBlock(q);
+  h+=diagExplBlock(q);
   return h;
+}
+
+/** 図解7種（気象・禁止法ゾーン・電波・マルチローター・バッテリー・向かい風・模型航空機）。
+ *  すべて教則第5版の本文をもとにしたオリジナルSVG。早見表（render: 'dg-…'）と、関連問題の解説（回答後のみ）で使う。
+ *  diagExplBlock(q) / diagHtml(key, compact) / showDiagTab(id, i) */
+var DG_C={red:'#c62828',org:'#e65100',grn:'#2e7d32',blu:'#1565c0',pur:'#6a1b9a',gry:'#546e7a',ink:'#263238'};
+function _dgT(x,y,s,o){o=o||{};return `<text class="dg-t" x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||12}"${o.b?' font-weight="700"':''} font-family="sans-serif" fill="${o.c||DG_C.ink}">${_stkEsc(s)}</text>`;}
+function _dgA(x1,y1,x2,y2,c,mk,w,extra){return `<line class="dg-ln" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w||3}"${mk?` marker-end="url(#${mk})"`:''}${extra||''}/>`;}
+function _dgSvg(vb,label,defs,body){return `<svg class="stick-svg dg-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${_stkEsc(label)}"><defs>${defs}</defs>${body}</svg>`;}
+function _dgMks(id,list){return list.map(p=>_stkMarker(id+'-'+p[0],p[1])).join('');}
+function _dgPt(cx,cy,r,deg){const a=deg*Math.PI/180;return [+(cx+r*Math.sin(a)).toFixed(1),+(cy-r*Math.cos(a)).toFixed(1)];}
+
+/* ---------- 1 気象 ---------- */
+function _dgCompass(id,cx,cy,fromDeg,c){
+  const r=24,p1=_dgPt(cx,cy,r-4,fromDeg),p2=_dgPt(cx,cy,r-8,fromDeg+180);
+  let h=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>`;
+  h+=_dgA(p1[0],p1[1],p2[0],p2[1],c,id,3);
+  return h;
+}
+function _dgWeatherFront(id){
+  const mk=id+'-wf';
+  let d=_dgMks(mk,[['a',DG_C.blu],['b',DG_C.blu],['c',DG_C.org],['d',DG_C.org]]);
+  let b='';
+  // 寒冷前線
+  b+=`<rect class="dg-bg" x="2" y="2" width="356" height="142" rx="10" fill="#e3f2fd" stroke="none"/>`;
+  b+=_dgT(12,20,'寒冷前線',{a:'start',b:1,c:DG_C.blu,fs:13});
+  b+=`<path d="M40,118 C26,118 24,100 38,96 C32,78 46,64 58,66 L60,46 L34,38 L128,38 L102,46 L104,66 C116,62 128,76 122,94 C136,98 134,118 120,118 Z" fill="#eceff1" stroke="#78909c" stroke-width="1.5"/>`;
+  b+=_dgT(80,92,'積乱雲',{b:1,fs:12});
+  b+=`<polygon points="128,98 138,98 132,110 140,110 124,130 130,114 122,114" fill="#fbc02d" stroke="none"/>`;
+  [48,62,76,90,104].forEach(x=>{b+=`<line class="dg-rain" x1="${x}" y1="123" x2="${x-4}" y2="138" stroke="#1e88e5" stroke-width="3" stroke-linecap="round"/>`;});
+  b+=_dgT(205,36,'接近時',{fs:11,c:'#455a64'});
+  b+=_dgT(300,36,'通過後',{fs:11,c:'#455a64'});
+  b+=_dgCompass(mk+'-a',205,70,157.5,DG_C.blu);
+  b+=_dgA(238,70,262,70,'#90a4ae',mk+'-b',2);
+  b+=_dgCompass(mk+'-b',300,70,292.5,DG_C.blu);
+  b+=_dgT(205,112,'南〜南東の風',{fs:11,b:1,c:DG_C.blu});
+  b+=_dgT(300,112,'西〜北西の風',{fs:11,b:1,c:DG_C.blu});
+  b+=_dgT(300,130,'気温が下がる',{fs:11,c:DG_C.blu});
+  // 温暖前線
+  b+=`<rect class="dg-bg" x="2" y="150" width="356" height="146" rx="10" fill="#fff3e0" stroke="none"/>`;
+  b+=_dgT(12,168,'温暖前線',{a:'start',b:1,c:DG_C.org,fs:13});
+  b+=`<rect x="54" y="176" width="96" height="11" rx="5" fill="#eceff1" stroke="#90a4ae" stroke-width="1"/>`;
+  b+=`<rect x="32" y="190" width="118" height="12" rx="6" fill="#e0e0e0" stroke="#90a4ae" stroke-width="1"/>`;
+  b+=`<rect x="12" y="205" width="140" height="22" rx="8" fill="#cfd8dc" stroke="#90a4ae" stroke-width="1"/>`;
+  b+=_dgT(82,221,'層状の厚い雲',{b:1,fs:12});
+  for(let x=22;x<=142;x+=12){b+=`<line class="dg-rain" x1="${x}" y1="233" x2="${x-3}" y2="286" stroke="#64b5f6" stroke-width="1.2" stroke-dasharray="6 4"/>`;}
+  b+=_dgT(205,188,'接近時',{fs:11,c:'#455a64'});
+  b+=_dgT(300,188,'通過後',{fs:11,c:'#455a64'});
+  b+=_dgCompass(mk+'-c',205,222,45,DG_C.org);
+  b+=_dgA(238,222,262,222,'#90a4ae',mk+'-d',2);
+  b+=_dgCompass(mk+'-d',300,222,180,DG_C.org);
+  b+=_dgT(205,262,'北東の風',{fs:11,b:1,c:DG_C.org});
+  b+=_dgT(205,280,'気温・湿度が上がる',{fs:11,c:DG_C.org});
+  b+=_dgT(300,262,'南寄りの風',{fs:11,b:1,c:DG_C.org});
+  b+=_dgT(352,294,'（図は上が北）',{a:'end',fs:10,c:'#78909c'});
+  return _dgSvg('0 0 360 298','寒冷前線と温暖前線の比較。雲、雨、通過前後の風向',d,b);
+}
+function _dgWeatherCloud(id){
+  const mk=id+'-wc';
+  let d=_dgMks(mk,[['dn',DG_C.pur],['l',DG_C.pur],['r',DG_C.pur]]);
+  let b='';
+  b+=_dgT(90,16,'層雲系',{b:1,fs:13,c:'#455a64'});
+  b+=`<rect x="14" y="28" width="152" height="18" rx="8" fill="#e0e0e0" stroke="#90a4ae" stroke-width="1"/>`;
+  b+=`<rect x="24" y="44" width="136" height="16" rx="8" fill="#cfd8dc" stroke="#90a4ae" stroke-width="1"/>`;
+  for(let x=26;x<=156;x+=10){b+=`<line class="dg-rain" x1="${x}" y1="68" x2="${x-3}" y2="128" stroke="#64b5f6" stroke-width="1.3"/>`;}
+  b+=_dgT(90,148,'連続的な降水',{b:1,fs:12,c:DG_C.blu});
+  b+=`<line class="dg-bg" x1="180" y1="8" x2="180" y2="156" stroke="#cfd8dc" stroke-width="1"/>`;
+  b+=_dgT(272,16,'積雲系',{b:1,fs:13,c:'#455a64'});
+  [[250,57,16],[272,46,20],[296,55,17],[262,65,13],[286,67,13]].forEach(c=>{b+=`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#eceff1" stroke="#90a4ae" stroke-width="1"/>`;});
+  [[226,248],[288,310]].forEach(g=>{for(let x=g[0];x<=g[1];x+=7){b+=`<line class="dg-rain" x1="${x}" y1="84" x2="${x-4}" y2="128" stroke="#1e88e5" stroke-width="2.4" stroke-dasharray="9 7"/>`;}});
+  b+=_dgT(272,148,'断続的・しゅう雨性',{b:1,fs:12,c:DG_C.blu});
+  b+=`<line class="dg-bg" x1="8" y1="164" x2="352" y2="164" stroke="#cfd8dc" stroke-width="1"/>`;
+  b+=`<ellipse cx="100" cy="190" rx="54" ry="16" fill="#cfd8dc" stroke="#90a4ae" stroke-width="1"/>`;
+  b+=_dgA(100,208,100,240,DG_C.pur,mk+'-dn',5);
+  b+=_dgA(92,252,34,252,DG_C.pur,mk+'-l',4);
+  b+=_dgA(108,252,166,252,DG_C.pur,mk+'-r',4);
+  b+=`<rect class="dg-bg" x="10" y="258" width="180" height="6" fill="#a1887f" stroke="none"/>`;
+  b+=_dgT(205,186,'ダウンバースト',{a:'start',b:1,fs:13,c:DG_C.pur});
+  b+=_dgT(205,204,'強烈な下降流が地表に',{a:'start',fs:11});
+  b+=_dgT(205,222,'ぶつかり四方へ広がる',{a:'start',fs:11});
+  b+=_dgT(205,241,'マイクロバースト：',{a:'start',fs:11,b:1});
+  b+=_dgT(205,259,'直径4km程度以下',{a:'start',fs:11});
+  return _dgSvg('0 0 360 270','層雲系と積雲系の降水の違い、およびダウンバースト',d,b);
+}
+function _dgSun(x,y){return `<circle cx="${x}" cy="${y}" r="9" fill="#ffca28" stroke="#f57f17" stroke-width="1.2"/>`;}
+function _dgMoon(x,y){return `<path d="M${x+4},${y-9} A9,9 0 1 0 ${x+4},${y+9} A7,7 0 1 1 ${x+4},${y-9} Z" fill="#9fa8da" stroke="#3949ab" stroke-width="1"/>`;}
+function _dgWeatherLocal(id){
+  const mk=id+'-wl';
+  let d=_dgMks(mk,[['a',DG_C.org],['b',DG_C.blu],['c',DG_C.org],['e',DG_C.blu]]);
+  function sea(ox,oy,day){
+    let h=`<g transform="translate(${ox},${oy})">`;
+    h+=`<rect class="dg-bg" x="0" y="0" width="170" height="134" rx="10" fill="${day?'#fffde7':'#e8eaf6'}" stroke="none"/>`;
+    h+=day?_dgSun(18,18):_dgMoon(16,18);
+    h+=_dgT(34,23,day?'日中（海陸風）':'夜間（海陸風）',{a:'start',b:1,fs:12});
+    h+=`<rect class="dg-bg" x="6" y="96" width="78" height="30" fill="#90caf9" stroke="none"/>`;
+    h+=`<rect class="dg-bg" x="84" y="90" width="80" height="36" fill="#bcaaa4" stroke="none"/>`;
+    h+=_dgT(45,116,'海',{b:1,fs:12,c:'#0d47a1'});
+    h+=_dgT(124,113,'陸',{b:1,fs:12,c:'#3e2723'});
+    h+=day?_dgA(28,72,140,72,DG_C.org,mk+'-a',4):_dgA(140,72,28,72,DG_C.blu,mk+'-b',4);
+    h+=_dgT(85,50,day?'暖まりやすい陸へ':'冷めにくい海へ',{fs:11,b:1,c:day?DG_C.org:DG_C.blu});
+    return h+`</g>`;
+  }
+  function mtn(ox,oy,day){
+    let h=`<g transform="translate(${ox},${oy})">`;
+    h+=`<rect class="dg-bg" x="0" y="0" width="170" height="134" rx="10" fill="${day?'#fffde7':'#e8eaf6'}" stroke="none"/>`;
+    h+=day?_dgSun(18,18):_dgMoon(16,18);
+    h+=_dgT(34,23,day?'昼間（谷風）':'夜間（山風）',{a:'start',b:1,fs:12});
+    h+=`<polygon class="dg-bg" points="6,126 104,42 164,126" fill="#c5e1a5" stroke="none"/>`;
+    h+=day?_dgA(16,104,74,54,DG_C.org,mk+'-c',4):_dgA(74,54,16,104,DG_C.blu,mk+'-e',4);
+    h+=_dgT(122,100,day?'谷を這い上がる':'山から降りる',{fs:11,b:1,c:day?DG_C.org:DG_C.blu});
+    h+=_dgT(122,118,day?'（谷風）':'（山風）',{fs:11,c:day?DG_C.org:DG_C.blu});
+    return h+`</g>`;
+  }
+  let b=sea(4,2,true)+sea(186,2,false)+mtn(4,144,true)+mtn(186,144,false);
+  return _dgSvg('0 0 360 280','海陸風と山谷風。昼と夜で風向が逆になる',d,b);
+}
+function _dgWeatherPressure(id){
+  const mk=id+'-wp';
+  let d=_dgMks(mk,[['h',DG_C.org],['l',DG_C.blu]]);
+  let b='';
+  function sys(cx,isH){
+    const c=isH?DG_C.org:DG_C.blu;let h='';
+    [80,56,32].forEach(r=>{h+=`<circle class="dg-iso" cx="${cx}" cy="108" r="${r}" fill="none" stroke="#b0bec5" stroke-width="1.3"/>`;});
+    [0,90,180,270].forEach(a=>{
+      const p1=isH?_dgPt(cx,108,40,a):_dgPt(cx,108,74,a);
+      const p2=isH?_dgPt(cx,108,72,a+28):_dgPt(cx,108,42,a-28);
+      h+=_dgA(p1[0],p1[1],p2[0],p2[1],c,mk+(isH?'-h':'-l'),3,' class="dg-ln dg-cross"');
+    });
+    h+=_dgT(cx,116,isH?'高':'低',{b:1,fs:22,c});
+    h+=_dgT(cx,16,isH?'高気圧':'低気圧',{b:1,fs:13,c});
+    h+=_dgT(cx,206,isH?'時計回りに吹き出す':'反時計回りに吹き込む',{fs:11,b:1,c});
+    return h;
+  }
+  b+=sys(92,true)+sys(270,false);
+  return _dgSvg('0 0 360 214','北半球の高気圧と低気圧の風',d,b);
+}
+
+/* ---------- 2 小型無人機等飛行禁止法 ---------- */
+function _dgZone(id){
+  const mk=id+'-z';
+  let d=_dgMks(mk,[['r',DG_C.ink]]);
+  let b='';
+  b+=`<circle cx="125" cy="125" r="108" fill="#fff59d" stroke="#f9a825" stroke-width="2"/>`;
+  b+=`<circle cx="125" cy="125" r="42" fill="#ef9a9a" stroke="#c62828" stroke-width="2"/>`;
+  b+=`<rect x="108" y="104" width="34" height="24" fill="#fff" stroke="#b71c1c" stroke-width="1.5"/>`;
+  b+=`<polygon points="104,104 125,92 146,104" fill="#fff" stroke="#b71c1c" stroke-width="1.5"/>`;
+  b+=_dgT(125,148,'対象施設',{b:1,fs:12,c:'#b71c1c'});
+  b+=_dgA(81,127,19,127,DG_C.ink,mk+'-r',2);
+  b+=_dgT(56,97,'おおむね',{fs:11,b:1});
+  b+=_dgT(56,113,'1000m',{fs:11,b:1});
+  b+=`<rect x="246" y="30" width="14" height="14" fill="#ef9a9a" stroke="#c62828"/>`;
+  b+=_dgT(264,42,'レッド・ゾーン',{a:'start',b:1,fs:12,c:'#b71c1c'});
+  b+=_dgT(246,60,'施設の敷地・区域',{a:'start',fs:11});
+  b+=_dgT(246,78,'の上空',{a:'start',fs:11});
+  b+=`<rect x="246" y="98" width="14" height="14" fill="#fff59d" stroke="#f9a825"/>`;
+  b+=_dgT(264,110,'イエロー・ゾーン',{a:'start',b:1,fs:12,c:'#6d4c00'});
+  b+=_dgT(246,128,'周囲おおむね',{a:'start',fs:11});
+  b+=_dgT(246,146,'1000mの上空',{a:'start',fs:11});
+  b+=`<rect x="4" y="244" width="170" height="44" rx="8" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1.5"/>`;
+  b+=_dgT(89,262,'100g未満の機体も対象',{b:1,fs:12,c:DG_C.grn});
+  b+=_dgT(89,279,'（大きさ・重さを問わない）',{fs:10,c:DG_C.grn});
+  b+=`<rect x="184" y="244" width="172" height="44" rx="8" fill="#ffebee" stroke="#e57373" stroke-width="1.5"/>`;
+  b+=_dgT(270,262,'航空法の許可・承認、',{b:1,fs:11,c:DG_C.red});
+  b+=_dgT(270,279,'技能証明でも飛べない',{b:1,fs:11,c:DG_C.red});
+  return _dgSvg('0 0 360 292','小型無人機等飛行禁止法のレッド・ゾーンとイエロー・ゾーン',d,b);
+}
+
+/* ---------- 3 電波 ---------- */
+function _dgRadio(id){
+  const mk=id+'-rd';
+  let d=_dgMks(mk,[['ax','#78909c'],['lf',DG_C.grn],['hf',DG_C.org],['dr',DG_C.blu],['rf',DG_C.pur]]);
+  let b='';
+  function ant(x,y){return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y+20}" stroke="#37474f" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="3.5" fill="#37474f"/><rect x="${x-9}" y="${y+20}" width="18" height="10" rx="2" fill="#546e7a"/>`;}
+  // 減衰
+  b+=_dgT(10,18,'減衰',{a:'start',b:1,fs:13,c:DG_C.blu});
+  b+=ant(30,40);
+  b+=_dgA(44,74,212,74,'#78909c',mk+'-ax',1.5);
+  b+=`<rect x="114" y="34" width="24" height="40" fill="#64b5f6"/>`;
+  b+=`<rect x="186" y="64" width="24" height="10" fill="#64b5f6"/>`;
+  b+=_dgT(126,28,'1',{b:1,fs:12,c:DG_C.blu});
+  b+=_dgT(198,58,'1/4',{b:1,fs:12,c:DG_C.blu});
+  b+=_dgT(126,96,'距離 1',{fs:11});
+  b+=_dgT(198,96,'距離 2倍',{fs:11});
+  b+=_dgT(232,40,'電力密度は',{a:'start',fs:11});
+  b+=_dgT(232,56,'距離の2乗に反比例',{a:'start',fs:11,b:1});
+  b+=_dgT(232,72,'2倍で1/4',{a:'start',fs:11,b:1,c:DG_C.blu});
+  b+=`<line class="dg-bg" x1="8" y1="104" x2="352" y2="104" stroke="#cfd8dc" stroke-width="1"/>`;
+  // 回折
+  b+=_dgT(10,124,'回折',{a:'start',b:1,fs:13,c:DG_C.grn});
+  b+=ant(34,160);
+  b+=`<rect x="148" y="140" width="36" height="64" fill="#b0bec5" stroke="#78909c"/>`;
+  b+=_dgT(166,224,'障害物',{fs:10,c:'#546e7a'});
+  b+=`<path class="dg-ln" d="M46,162 Q166,92 222,196" fill="none" stroke="${DG_C.grn}" stroke-width="3" marker-end="url(#${mk}-lf)"/>`;
+  b+=_dgA(46,180,140,180,DG_C.org,mk+'-hf',3);
+  b+=_dgT(240,148,'周波数が低い',{a:'start',fs:11,b:1,c:DG_C.grn});
+  b+=_dgT(240,166,'ほど回り込む',{a:'start',fs:11,c:DG_C.grn});
+  b+=_dgT(240,186,'2.4GHzは直進性',{a:'start',fs:11,b:1,c:DG_C.org});
+  b+=_dgT(240,204,'が高く回り込みにくい',{a:'start',fs:11,c:DG_C.org});
+  b+=`<line class="dg-bg" x1="8" y1="234" x2="352" y2="234" stroke="#cfd8dc" stroke-width="1"/>`;
+  // マルチパス
+  b+=_dgT(10,254,'マルチパス',{a:'start',b:1,fs:13,c:DG_C.pur});
+  b+=ant(40,290);
+  b+=`<circle cx="300" cy="282" r="9" fill="#37474f"/>`;
+  b+=_dgT(300,266,'機体',{fs:11,b:1});
+  b+=_dgA(52,292,288,282,DG_C.blu,mk+'-dr',2.5);
+  b+=_dgT(172,276,'直接届く電波',{fs:11,c:DG_C.blu});
+  b+=`<polyline class="dg-ln" points="52,302 176,336 289,290" fill="none" stroke="${DG_C.pur}" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#${mk}-rf)"/>`;
+  b+=`<rect class="dg-bg" x="20" y="337" width="320" height="6" fill="#a1887f" stroke="none"/>`;
+  b+=_dgT(236,330,'反射・屈折した電波',{a:'start',fs:11,b:1,c:DG_C.pur});
+  return _dgSvg('0 0 360 346','電波の減衰、回折、マルチパス',d,b);
+}
+
+/* ---------- 4 マルチローターの移動 ---------- */
+function _dgMulti(id){
+  const mk=id+'-mr';
+  let d=_dgMks(mk,[['u',DG_C.grn],['w','#78909c'],['hi',DG_C.grn],['lo',DG_C.grn],['res',DG_C.red],['mv',DG_C.blu]]);
+  function side(){
+    return `<line x1="-46" y1="0" x2="46" y2="0" stroke="#546e7a" stroke-width="4" stroke-linecap="round"/>`+
+      `<rect x="-16" y="-2" width="32" height="12" rx="3" fill="#37474f"/>`+
+      `<ellipse cx="-44" cy="-6" rx="17" ry="3.5" fill="#cfd8dc" stroke="#455a64" stroke-width="1.2"/>`+
+      `<ellipse cx="44" cy="-6" rx="17" ry="3.5" fill="#cfd8dc" stroke="#455a64" stroke-width="1.2"/>`;
+  }
+  let b='';
+  b+=_dgT(86,18,'ホバリング',{b:1,fs:13});
+  b+=`<g transform="translate(86,112)">${side()}</g>`;
+  b+=_dgA(42,98,42,54,DG_C.grn,mk+'-u',3);
+  b+=_dgA(130,98,130,54,DG_C.grn,mk+'-u',3);
+  b+=_dgT(86,64,'揚力',{fs:12,b:1,c:DG_C.grn});
+  b+=_dgA(86,126,86,160,'#78909c',mk+'-w',3);
+  b+=_dgT(86,186,'機体重量',{fs:11,c:'#546e7a'});
+  b+=_dgT(86,206,'釣り合うとホバリング',{fs:11,b:1});
+  b+=`<line class="dg-bg" x1="176" y1="10" x2="176" y2="210" stroke="#cfd8dc" stroke-width="1"/>`;
+  b+=_dgT(272,16,'右へ移動するとき',{b:1,fs:13});
+  b+=`<g transform="translate(272,112) rotate(15)">${side()}`;
+  b+=`<line class="dg-ln" x1="-44" y1="-10" x2="-44" y2="-58" stroke="${DG_C.grn}" stroke-width="3" marker-end="url(#${mk}-hi)"/>`;
+  b+=`<line class="dg-ln" x1="44" y1="-10" x2="44" y2="-30" stroke="${DG_C.grn}" stroke-width="3" marker-end="url(#${mk}-lo)"/>`;
+  b+=`<line class="dg-ln" x1="0" y1="-12" x2="0" y2="-78" stroke="${DG_C.red}" stroke-width="3.5" marker-end="url(#${mk}-res)"/>`;
+  b+=`</g>`;
+  b+=_dgT(226,50,'回転数↑',{a:'end',fs:11,b:1,c:DG_C.grn});
+  b+=_dgT(334,146,'回転数↓',{fs:11,b:1,c:DG_C.grn});
+  b+=_dgT(308,34,'推力の',{a:'start',fs:11,b:1,c:DG_C.red});
+  b+=_dgT(308,52,'合力',{a:'start',fs:11,b:1,c:DG_C.red});
+  b+=_dgA(236,172,330,172,DG_C.blu,mk+'-mv',3);
+  b+=_dgT(282,198,'傾いた方向へ進む',{fs:11,b:1,c:DG_C.blu});
+  return _dgSvg('0 0 360 214','マルチローターの移動。進む側のローターの回転数を下げ、反対側を上げて機体を傾ける',d,b);
+}
+
+/* ---------- 5 バッテリー ---------- */
+function _dgBattery(id){
+  let b='';
+  b+=_dgT(10,18,'リポのセル当たりの電圧は3.7V',{a:'start',b:1,fs:12});
+  [14,84,154].forEach((x,i)=>{
+    b+=`<rect x="${x}" y="32" width="60" height="38" rx="5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>`;
+    b+=`<rect x="${x+60}" y="44" width="6" height="14" fill="#2e7d32"/>`;
+    b+=_dgT(x+30,56,'3.7V',{b:1,fs:13,c:DG_C.grn});
+  });
+  b+=_dgT(232,46,'（例）3セルなら',{a:'start',fs:11});
+  b+=_dgT(232,64,'3.7V×3＝11.1V',{a:'start',fs:12,b:1});
+  b+=`<line class="dg-bg" x1="8" y1="88" x2="352" y2="88" stroke="#cfd8dc" stroke-width="1"/>`;
+  b+=_dgT(10,110,'長期間使わないときの保管',{a:'start',b:1,fs:12});
+  b+=`<rect x="20" y="124" width="320" height="22" rx="5" fill="#f5f5f5" stroke="#90a4ae" stroke-width="1.2"/>`;
+  b+=`<rect x="21" y="125" width="191" height="20" rx="4" fill="#a5d6a7" stroke="none"/>`;
+  [[20,'#c62828'],[212,'#2e7d32'],[340,'#c62828']].forEach(t=>{b+=`<line class="dg-ln" x1="${t[0]}" y1="148" x2="${t[0]}" y2="158" stroke="${t[1]}" stroke-width="2.5"/>`;});
+  b+=_dgT(20,176,'放電状態 ✕',{a:'start',fs:11,b:1,c:DG_C.red});
+  b+=_dgT(212,176,'60% ◎',{fs:12,b:1,c:DG_C.grn});
+  b+=_dgT(340,176,'満充電 ✕',{a:'end',fs:11,b:1,c:DG_C.red});
+  b+=_dgT(180,198,'満充電や放電状態のままの保管は劣化・膨らみのもと',{fs:10,c:'#555'});
+  return _dgSvg('0 0 360 206','リポバッテリーのセル電圧と、長期保管の充電率の目安',' ',b);
+}
+
+/* ---------- 6 飛行機の向かい風離着陸 ---------- */
+function _dgPlane(cx,cy,dir,c){
+  const s=dir>0?1:-1;
+  const p=(x,y)=>`${cx+s*x},${cy+y}`;
+  return `<polygon points="${p(22,0)} ${p(14,-3)} ${p(-18,-3)} ${p(-22,-10)} ${p(-26,-10)} ${p(-24,0)} ${p(-26,3)} ${p(-22,3)} ${p(14,3)}" fill="${c}"/>`+
+    `<polygon points="${p(4,-2)} ${p(-6,-2)} ${p(-12,-14)} ${p(-6,-14)}" fill="${c}" opacity=".75"/>`;
+}
+function _dgWind(id){
+  const mk=id+'-hw';
+  let d=_dgMks(mk,[['w1','#0277bd'],['m1',DG_C.grn],['w2','#0277bd'],['m2',DG_C.red]]);
+  let b='';
+  b+=`<rect class="dg-bg" x="2" y="2" width="356" height="112" rx="10" fill="#e8f5e9" stroke="none"/>`;
+  b+=_dgT(12,22,'○ 向かい風で離着陸',{a:'start',b:1,fs:13,c:DG_C.grn});
+  b+=_dgA(326,40,236,40,'#0277bd',mk+'-w1',3);
+  b+=_dgT(334,45,'風',{a:'start',b:1,fs:13,c:'#0277bd'});
+  b+=`<rect class="dg-bg" x="16" y="72" width="328" height="14" rx="3" fill="#90a4ae" stroke="none"/>`;
+  b+=`<line class="dg-bg" x1="24" y1="79" x2="336" y2="79" stroke="#fff" stroke-width="1.5" stroke-dasharray="10 8"/>`;
+  b+=_dgPlane(96,62,1,'#37474f');
+  b+=_dgA(126,56,196,56,DG_C.grn,mk+'-m1',3);
+  b+=_dgT(180,104,'風を正面から受ける向きで滑走する',{fs:11,b:1,c:DG_C.grn});
+  b+=`<rect class="dg-bg" x="2" y="120" width="356" height="126" rx="10" fill="#ffebee" stroke="none"/>`;
+  b+=_dgT(12,140,'✕ 追い風での離着陸',{a:'start',b:1,fs:13,c:DG_C.red});
+  b+=_dgA(326,158,236,158,'#0277bd',mk+'-w2',3);
+  b+=_dgT(334,163,'風',{a:'start',b:1,fs:13,c:'#0277bd'});
+  b+=`<rect class="dg-bg" x="16" y="190" width="328" height="14" rx="3" fill="#90a4ae" stroke="none"/>`;
+  b+=`<line class="dg-bg" x1="24" y1="197" x2="336" y2="197" stroke="#fff" stroke-width="1.5" stroke-dasharray="10 8"/>`;
+  b+=_dgPlane(176,180,-1,'#37474f');
+  b+=_dgA(146,174,76,174,DG_C.red,mk+'-m2',3);
+  b+=_dgT(180,222,'失速の危険性が生じる',{fs:11,b:1,c:DG_C.red});
+  b+=_dgT(180,238,'失速しない速度にすると滑走路を逸脱する危険',{fs:11,c:DG_C.red});
+  return _dgSvg('0 0 360 250','飛行機の離着陸は向かい風。追い風は失速や滑走路逸脱の危険',d,b);
+}
+
+/* ---------- 7 模型航空機と無人航空機の空域 ---------- */
+function _dgModel(id){
+  let b='';
+  b+=_dgT(136,15,'無人航空機',{b:1,fs:12,c:DG_C.red});
+  b+=_dgT(136,33,'（100g以上）',{fs:11,c:DG_C.red});
+  b+=_dgT(282,15,'模型航空機',{b:1,fs:12,c:DG_C.org});
+  b+=_dgT(282,33,'（100g未満）',{fs:11,c:DG_C.org});
+  b+=`<rect x="72" y="40" width="128" height="100" fill="#ffcdd2" stroke="none"/>`;
+  b+=`<rect x="214" y="40" width="136" height="40" fill="#ffe0b2" stroke="none"/>`;
+  b+=`<rect x="214" y="80" width="136" height="60" fill="#fff3e0" stroke="none"/>`;
+  b+=`<line class="dg-ln" x1="62" y1="140" x2="352" y2="140" stroke="#8d6e63" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  b+=`<line class="dg-ln" x1="210" y1="80" x2="352" y2="80" stroke="#8d6e63" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  b+=`<line class="dg-ln" x1="62" y1="80" x2="70" y2="80" stroke="#8d6e63" stroke-width="1.5"/>`;
+  b+=_dgT(58,84,'250m',{a:'end',fs:11});
+  b+=_dgT(58,144,'150m',{a:'end',fs:11});
+  b+=_dgT(58,234,'地表',{a:'end',fs:11});
+  b+=`<rect class="dg-bg" x="62" y="230" width="292" height="6" fill="#a1887f" stroke="none"/>`;
+  b+=_dgT(136,88,'地表・水面から',{fs:11});
+  b+=_dgT(136,104,'150m以上',{fs:12,b:1,c:DG_C.red});
+  b+=_dgT(136,124,'＝特定飛行',{fs:12,b:1,c:DG_C.red});
+  b+=_dgT(282,56,'250m以上',{fs:12,b:1,c:DG_C.org});
+  b+=_dgT(282,73,'→ 事前の届出',{fs:11,b:1,c:DG_C.org});
+  b+=_dgT(282,104,'航空路内なら',{fs:11,c:DG_C.org});
+  b+=_dgT(282,121,'→ 事前の届出',{fs:11,b:1,c:DG_C.org});
+  b+=_dgT(136,180,'空港等の周辺・DID上空',{fs:10,c:'#555'});
+  b+=_dgT(136,195,'なども特定飛行',{fs:10,c:'#555'});
+  b+=_dgT(282,180,'空港等の周辺',{fs:10,c:'#555'});
+  b+=_dgT(282,195,'も事前の届出',{fs:10,c:'#555'});
+  return _dgSvg('0 0 360 240','無人航空機と模型航空機の、高さによる規制の違い',' ',b);
+}
+
+/* ---------- 定義 ---------- */
+var DG_DEFS={
+  'dg-weather':{icon:'🌦️',name:'気象の対比図',
+    lead:'間違えやすい「対になる組み合わせ」を図にしました。タブで切り替えられます。',
+    tabs:[
+      {label:'前線',svg:_dgWeatherFront,html:'<div class="dg-grid"><p class="dg-cell blu"><b>寒冷前線</b>発達した積乱雲。突風や雷を伴い、短時間で断続的に強い雨。通過後は西〜北西の風に急変し、気温が下がる。</p><p class="dg-cell org"><b>温暖前線</b>層状の厚い雲が段々と広がる。近づくと気温・湿度が次第に高くなり、弱い雨が絶え間なく降る。通過後は北東の風が南寄りに変わる。</p></div><p class="dg-note">風向は「風が吹いてくる方向」。北の風＝北から南へ吹く風（教則6.2 本文p.72）。閉塞前線＝寒冷前線が温暖前線に追いついた前線。停滞前線＝ほぼ同じ位置に留まり長雨（梅雨前線・秋雨前線）。</p>'},
+      {label:'雲・降水',svg:_dgWeatherCloud,html:'<div class="dg-grid"><p class="dg-cell"><b>層雲系</b>連続的な降水を伴う傾向。</p><p class="dg-cell"><b>積雲系</b>断続的でしゅう雨性の降水を伴う傾向。</p></div><p class="dg-note">ダウンバーストの大きさは数百mから10kmにもおよぶ。風速：単に「風速」と言えば、観測時の前10分間の平均風速。平均風速の最大値が最大風速、瞬間風速の最大値が最大瞬間風速。</p>'},
+      {label:'海陸風・山谷風',svg:_dgWeatherLocal,html:'<div class="dg-grid"><p class="dg-cell org"><b>日中・昼間</b>海陸風は暖まりやすい陸上へ。山谷風は谷を這い上がる谷風。</p><p class="dg-cell blu"><b>夜間</b>海陸風は冷めにくい海上へ。山谷風は山から降りる山風。</p></div><p class="dg-note">海陸風が入れ替わるときは、ほぼ無風（「朝凪」「夕凪」）。海陸風は日本では日差しの強い夏の沿岸部で顕著。</p>'},
+      {label:'高気圧・低気圧',svg:_dgWeatherPressure,html:'<div class="dg-grid"><p class="dg-cell org"><b>高気圧（北半球）</b>時計回りに、中心から外へ風を吹き出す。中心部は下降気流で、一般的に天気はよい。</p><p class="dg-cell blu"><b>低気圧（北半球）</b>反時計回りに、中心へ向かって風が吹き込む。中心部は上昇気流で雲が発生し、一般的に天気は悪い。</p></div><p class="dg-note">等圧線の間隔が狭いほど、風は強く吹く（教則6.2 本文p.72）。</p>'}
+    ],
+    memo:'寒冷前線は「積乱雲でドカッと短く、通過後は寒く」、温暖前線は「層状の雲でしとしと長く」。風は「昼は陸・山へ上がり、夜は海・谷へ下りる」。',
+    cite:'6.2「気象の基礎知識及び気象情報を基にしたリスク評価及び運航の計画の立案」の天気図の見方（高気圧・低気圧 本文p.70〜71、前線 本文p.71）、気象の影響（雲と降水・風・海陸風・山谷風・ダウンバースト 本文p.72〜73）'},
+  'dg-zone':{icon:'🏛️',name:'小型無人機等飛行禁止法のゾーン図',
+    lead:'航空法とは別の法律です。航空法の手続きをすべて済ませても、この禁止は解除されません。',
+    tabs:[{svg:_dgZone,html:'<div class="dg-grid"><p class="dg-cell"><b>例外は3つだけ</b>(a)対象施設の管理者又はその同意を得た者 (b)土地の所有者等又はその同意を得た者が、その土地の上空で (c)国又は地方公共団体の業務</p><p class="dg-cell"><b>例外でも</b>施設と周囲おおむね1000mの上空で飛ばすときは、都道府県公安委員会等へ通報が必要。防衛関係施設・対象空港のレッド・ゾーンは(b)(c)でも施設管理者の同意が必要。</p></div><p class="dg-note">対象：小型無人機（大きさや重さにかかわらず、100g未満も含む）と特定航空用機器（気球・ハンググライダー・パラグライダー等）。罰則：レッド・ゾーンの飛行と警察官等の命令違反は1年以下の拘禁刑又は50万円以下の罰金、イエロー・ゾーンの飛行は6月以下の拘禁刑又は50万円以下の罰金。</p>'}],
+    memo:'「施設の上は赤、まわり1000mは黄。航空法の許可・技能証明では通れない。100g未満も対象」。',
+    cite:'3.2.1「小型無人機等飛行禁止法」（本文p.29〜31）'},
+  'dg-radio':{icon:'📡',name:'電波の性質と免許',
+    lead:'電波の性質（減衰・回折・マルチパス）と、無線局の免許・資格の区別です。',
+    tabs:[
+      {label:'電波の性質',svg:_dgRadio,html:'<p class="dg-note">反射：入射角と反射角の大きさは等しい。反射・屈折した電波は到達までにわずかな遅れを生じ、マルチパスは一時的に操縦不能になる要因の一つ。操縦不能になったら、送信機をできるだけ高い位置に持ち、アンテナの向きを変えて復帰を試みる。電波は水中では吸収されて大きく減衰する。フレネルゾーン（送受信アンテナ間の楕円体の空間）に障害物があると通信距離が短くなる。半径は周波数が高いほど、距離が短いほど小さい。</p>'},
+      {label:'免許・資格',svg:null,html:'<div class="ref-scroll"><table class="ref-cmp dg-tbl"><thead><tr><th>無線局</th><th>周波数帯・出力</th><th>免許</th><th>資格</th></tr></thead><tbody><tr><td>微弱無線局（ラジコン用）</td><td>73MHz帯等。500mの距離で電界強度200μV/m以下</td><td>不要</td><td>不要</td></tr><tr><td>小電力の無線局</td><td>920MHz帯 20mW／2.4GHz帯 10mW/MHz</td><td>不要（技適マークの機器が必要）</td><td>不要</td></tr><tr><td>携帯局（無人移動体画像伝送システム）</td><td>169MHz帯／2.4GHz帯 1W／5.7GHz帯 1W</td><td>要</td><td>第三級陸上特殊無線技士以上</td></tr><tr><td>アマチュア無線局</td><td>―</td><td>要（アマチュア無線局免許）</td><td>アマチュア無線技士</td></tr><tr><td>携帯電話（4G・5G）</td><td>上空利用が可能な周波数帯</td><td>不要（携帯電話事業者の包括免許）</td><td>不要</td></tr></tbody></table></div><p class="dg-note"><b>アマチュア無線は、利益を目的とした仕事などの業務には使えない。</b>携帯電話を機体に載せるときは、携帯電話事業者の上空用プラン等の手続きが必要。</p>'}
+    ],
+    memo:'「距離2倍で1/4」「低い周波数ほど回り込む、2.4GHzはまっすぐ」「アマチュアは仕事に使えない」。',
+    cite:'4.5「機体以外の要素技術」の電波の特性（本文p.47）、3.2.2「電波法」（本文p.31〜33）'},
+  'dg-multi':{icon:'🚁',name:'マルチローターの移動',
+    lead:'直感と逆なので間違えやすいところです。進みたい側のローターを「弱く」します。',
+    tabs:[{svg:_dgMulti,html:'<div class="dg-grid"><p class="dg-cell"><b>上昇・ホバリング・降下</b>全ローターの回転数を上げ、機体重量以上の揚力で上昇。揚力と重量が釣り合い高度が安定するとホバリング。回転数を下げると降下。</p><p class="dg-cell"><b>前後左右の移動</b>指示した側のローターの回転数を下げ、反対側を上げると機体が傾く。推力の合力が傾き、傾いた方向へ進む。</p></div>'}],
+    memo:'「進みたい側を弱く → 機体がそちらへ傾く → 傾いた方へ進む」。',
+    cite:'4.1 回転翼航空機（マルチローター）の「上昇、ホバリング、降下」「前後、左右移動」（本文p.36）'},
+  'dg-battery':{icon:'🔋',name:'バッテリーの単位と保管',
+    lead:'単位は「求め方」とセットで覚えます。',
+    tabs:[{svg:_dgBattery,html:'<div class="ref-scroll"><table class="ref-cmp dg-tbl"><thead><tr><th>用語</th><th>単位</th><th>求め方</th></tr></thead><tbody><tr><td>電圧</td><td>V</td><td>セル当たりの電圧×セル数</td></tr><tr><td>出力</td><td>W</td><td>放電時電圧×電流</td></tr><tr><td>容量</td><td>Ah</td><td>電流×時間</td></tr><tr><td>エネルギー容量</td><td>Wh</td><td>放電時電圧×電流×時間</td></tr><tr><td>充電率</td><td>%</td><td>現時点で放電できる電気量÷満充電時に放電できる電気量</td></tr></tbody></table></div><p class="dg-note">保管：短絡すると発火の危険（機体コネクタと接続したままにしない）／不燃性のケースに入れる／衝撃を与えない／水に濡らさない／高温（35℃超）を避ける。膨らんでいたら可燃性ガスの可能性があるので早めに交換。冬季は放電能力が極端に低下し、飛行時間が半減することがある。</p>'}],
+    memo:'「Ah＝A×h、Wh＝V×A×h（時間が入るのはAhとWh）。リポは1セル3.7V、保管は60%」。',
+    cite:'4.4「機体の構成」のバッテリー（本文p.43）・電気的なトラブル（本文p.46）、4.6 リチウムポリマーバッテリーの保管方法・交換（本文p.50〜51）'},
+  'dg-wind':{icon:'🛫',name:'飛行機の向かい風離着陸',
+    lead:'飛行機（固定翼）の離着陸は風向が重要です。',
+    tabs:[{svg:_dgWind,html:'<p class="dg-note">横風でも、できる限り向かい風方向を選ぶ（操縦の難易度は高くなる）。飛行機は回転翼航空機と違いホバリングできないので、上空待機はサークルを描くように旋回する。着陸は失速しない程度に速度を下げて行うため、高度なエレベーター操作が必要。</p>'}],
+    memo:'「飛行機は風に向かって離着陸。追い風は失速のもと」。',
+    cite:'5.2「操縦者に求められる操縦知識」の離着陸時に特に注意すべき事項（飛行機）（本文p.58）、6.3 飛行機の運航の特徴（本文p.74）'},
+  'dg-model':{icon:'✈️',name:'模型航空機の届出空域と無人航空機の規制空域',
+    lead:'100g未満は「模型航空機」。無人航空機とは規制のかかり方が違います。',
+    tabs:[{svg:_dgModel,html:'<div class="dg-grid"><p class="dg-cell red"><b>無人航空機（100g以上）</b>規制対象の空域：空港等の周辺／緊急用務空域／地表・水面から150m以上／人口集中地区の上空（工業専用地域内を除く）。これらの飛行は「特定飛行」で、原則として禁止。</p><p class="dg-cell org"><b>模型航空機（100g未満を含む）</b>飛行禁止：航空交通管制圏・航空交通情報圏・航空交通管制区内の特別管制空域等、緊急用務空域。事前の届出：それ以外のうち、空港等の周辺、航空路内の空域（高度150m以上）、高度250m以上。</p></div><p class="dg-note">「重量」は本体とバッテリーの合計（取り外せる付属品は含まない）。小型無人機等飛行禁止法の「小型無人機」は100g未満も対象。</p>'}],
+    memo:'「模型（100g未満）は、空港等の周辺・航空路内150m以上・250m以上で届出。緊急用務空域はどちらも飛べない」。',
+    cite:'3.1.1 無人航空機の定義（本文p.7）、規制対象となる飛行の空域及び方法（本文p.8）、模型航空機に対する規制（本文p.12〜13）、3.1.2 緊急用務空域（本文p.15）'}
+};
+/* 図を出す問題（回答後のみ）。id → 図のキー */
+var DG_Q={
+  'dg-weather':['6-11','6-13','6-14','6-15','6-16','6-17'],
+  'dg-zone':['3-35','3-36','3-37','3-38','3-39','3-40','3-41','3-42','3-51'],
+  'dg-radio':['3-43','3-44','3-45','3-46','3-47','3-48','3-49','3-50','4-33','4-34','4-35','4-36','4-37','4-38'],
+  'dg-multi':['4-23','6-23'],
+  'dg-battery':['4-31','4-42','4-43','4-44','4-45','4-46','4-47','6-18'],
+  'dg-wind':['5-16','6-19','6-20'],
+  'dg-model':['3-1','3-14']
+};
+var DG_BY_Q=(function(){const m={};Object.keys(DG_Q).forEach(k=>DG_Q[k].forEach(id=>{(m[id]=m[id]||[]).push(k);}));return m;})();
+function showDiagTab(id,i){
+  const root=document.getElementById(id);if(!root)return;
+  const s=String(i);
+  root.querySelectorAll('[data-dg-panel]').forEach(p=>{p.hidden=p.getAttribute('data-dg-panel')!==s;});
+  root.querySelectorAll('.dg-tab').forEach(b=>{const on=b.getAttribute('data-dg-tab')===s;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+}
+function diagHtml(key,compact){
+  const D=DG_DEFS[key];if(!D)return '';
+  const id='dg'+Math.random().toString(36).slice(2,9);
+  let h=`<div class="stick-box dg-box" id="${id}" data-dg="${key}">`;
+  if(compact)h+=`<p class="stick-h">${D.icon} ${_stkEsc(D.name)}</p><p class="stick-lead">${_stkEsc(D.lead)}</p>`;
+  else h+=`<p class="ref-lead">${_stkEsc(D.lead)}</p>`;
+  if(D.tabs.length>1){
+    h+=`<div class="stick-tabs dg-tabs" role="tablist">`;
+    D.tabs.forEach((t,i)=>{h+=`<button type="button" class="stick-tab dg-tab${i?'':' on'}" role="tab" aria-selected="${i?'false':'true'}" data-dg-tab="${i}" onclick="showDiagTab('${id}',${i})">${_stkEsc(t.label)}</button>`;});
+    h+=`</div>`;
+  }
+  D.tabs.forEach((t,i)=>{
+    h+=`<div class="stick-panel dg-panel" data-dg-panel="${i}"${i?' hidden':''}>`;
+    if(t.svg)h+=`<div class="stick-svg-wrap">${t.svg(id+'t'+i)}</div>`;
+    h+=t.html||'';
+    h+=`</div>`;
+  });
+  if(D.memo)h+=`<p class="stick-memo"><b>覚え方：</b>${_stkEsc(D.memo)}</p>`;
+  h+=`<p class="stick-cite">出典：国土交通省「無人航空機の飛行の安全に関する教則（第5版）」${_stkEsc(D.cite)}。図は本文をもとに作成したオリジナルです。<br><a href="${STICK_KYOSOKU_URL}" target="_blank" rel="noopener noreferrer">教則PDF（国交省）</a></p>`;
+  h+=`</div>`;
+  return h;
+}
+function diagExplBlock(q){
+  if(!q||!DG_BY_Q[q.id])return '';
+  return DG_BY_Q[q.id].map(k=>`<div class="stick-expl dg-expl">${diagHtml(k,true)}</div>`).join('');
 }
 
 /** 操縦の図解（スティック）。isStickRelated / stickDiagramHtml / stickExplBlock */
@@ -5370,6 +5854,7 @@ function showRefTable(){
       h+=`</div>`;
     }
     if(s.render==='sticks')h+=stickDiagramHtml(false);
+    else if(s.render&&typeof DG_DEFS!=='undefined'&&DG_DEFS[s.render])h+=diagHtml(s.render,false);
     if(s.note)h+=`<p class="ref-note">${esc(s.note)}</p>`;
     h+=`</div>`;
   });

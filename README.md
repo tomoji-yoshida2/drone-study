@@ -26,3 +26,5 @@ python3 tools/verify.py          # 390×844 の Playwright 確認（shots/ に�
 - パスワード付き：`git checkout after-pw -- index.html`
 - 操縦の図解を入れる前：`git checkout before-sticks -- index.html`
 - 操縦の図解入り：`git checkout after-sticks -- index.html`
+- 図解7種を入れる前：`git checkout before-diagrams7 -- index.html`
+- 図解7種入り：`git checkout after-diagrams7 -- index.html`
