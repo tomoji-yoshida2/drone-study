@@ -217,6 +217,47 @@ header .test-badge{color:#fff;background:#ef6c00;border-color:#ffcc80;flex:none}
 .ref-tags span.both{background:#f3e5f5;color:#6a1b9a;border-color:#ce93d8}
 .ref-tags span.warn{background:#fff3e0;color:#e65100;border-color:#ffb74d}
 .ref-note{font-size:12px;color:#666;margin:12px 0 0;line-height:1.5}
+
+/* 操縦の図解（スティック） */
+/* 操縦の図解（送信機スティック）。早見表と、関連問題の解説（回答後のみ）で使う */
+.stick-box{margin:8px 0 0;max-width:100%;overflow:hidden;box-sizing:border-box}
+.stick-tabs{display:flex;gap:6px;margin:0 0 8px}
+.stick-tab{flex:1;min-width:0;min-height:44px;border-radius:10px;border:2px solid var(--accent-border);background:var(--accent-soft);color:var(--accent-dark);font-size:14px;font-weight:700;padding:8px 6px}
+.stick-tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stick-panel{margin:0}
+.stick-svg-wrap{width:100%;max-width:100%;overflow:hidden}
+.stick-svg{width:100%;height:auto;display:block;max-width:100%}
+.stick-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;padding:0}
+.stick-lg{margin:0;padding:6px 8px;border-radius:8px;border:1px solid #eee;background:#fff;font-size:12px;line-height:1.4;min-width:0;word-break:break-word}
+.stick-lg b{display:block;font-size:13px;margin:0 0 2px}
+.stick-lg.thr{border-color:#a5d6a7;background:#e8f5e9;color:#1b5e20}
+.stick-lg.rud{border-color:#ce93d8;background:#f3e5f5;color:#4a148c}
+.stick-lg.ele{border-color:#90caf9;background:#e3f2fd;color:#0d47a1}
+.stick-lg.ail{border-color:#ffcc80;background:#fff3e0;color:#e65100}
+.stick-planes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.stick-plane{min-width:0;margin:0;padding:8px 6px 6px;border-radius:10px;border:1px solid #eee;background:#fff}
+.stick-plane h3{margin:0 0 4px;font-size:13px;line-height:1.3;text-align:center}
+.stick-plane.thr{border-color:#a5d6a7}
+.stick-plane.thr h3{color:#1b5e20}
+.stick-plane.rud{border-color:#ce93d8}
+.stick-plane.rud h3{color:#4a148c}
+.stick-plane.ele{border-color:#90caf9}
+.stick-plane.ele h3{color:#0d47a1}
+.stick-plane.ail{border-color:#ffcc80}
+.stick-plane.ail h3{color:#e65100}
+.stick-plane p{margin:4px 0 0;font-size:11px;line-height:1.4;color:#444;text-align:center}
+.stick-memo{margin:8px 0 0;padding:8px 10px;background:#fffde7;border-left:4px solid #f9a825;border-radius:8px;font-size:14px;line-height:1.55;color:#333}
+.stick-memo b{color:#f57f17}
+.stick-fixed{margin:8px 0 0;padding:8px 10px;background:#fafafa;border:1px solid var(--accent-border);border-radius:8px;font-size:13px;line-height:1.55;color:#333}
+.stick-fixed summary{cursor:pointer;font-weight:700;color:var(--accent-dark);font-size:13px;padding:2px 0}
+.stick-fixed p{margin:6px 0 0}
+.stick-cite{margin:8px 0 0;font-size:12px;line-height:1.5;color:#666}
+.stick-cite a{color:var(--accent);word-break:break-all}
+.stick-expl{margin:12px 0 0;padding:10px;background:#f4f8fd;border:1px solid var(--accent-border);border-radius:12px}
+.stick-expl .stick-h{margin:0 0 6px;font-size:16px;font-weight:700;color:var(--accent-dark);line-height:1.35}
+.stick-expl .stick-lead{margin:0 0 8px;font-size:13px;line-height:1.5;color:#333}
+.card[id],.stick-expl{scroll-margin-top:64px}
+
 </style>
 <script>
 /* パスワード解除の先読み（画面のちらつき防止）。
@@ -293,7 +334,7 @@ const APP_CONFIG = {
   "enabled": true,
   "title": "🛩️ 早見表（二等学科の要点）",
   "homeButton": "早見表を見る",
-  "homeLead": "飛行カテゴリー、特定飛行、覚えたい数字・期間、事故と重大インシデント、罰則を、教則第5版から表にしました。問題を解く前でも見られます。",
+  "homeLead": "飛行カテゴリー、特定飛行、覚えたい数字・期間、事故と重大インシデント、罰則、操縦の図解を、教則第5版からまとめました。問題を解く前でも見られます。",
   "lead": "国土交通省「無人航空機の飛行の安全に関する教則（第5版）」の記載だけでまとめています。ページは教則の本文ページです。",
   "sections": [
    {
@@ -599,6 +640,13 @@ const APP_CONFIG = {
      ]
     },
     "note": "2025年6月の刑法改正で、法令上の「懲役」は「拘禁刑」になりました（教則第5版の表記は「懲役」）。"
+   },
+   {
+    "id": "refSticks",
+    "jump": "操縦の図解",
+    "title": "🕹️ 操縦の図解（スティックと機体の動き）",
+    "lead": "送信機の左右スティックと、回転翼（マルチローター）の動きです。モード2とモード1を切り替えられます。",
+    "render": "sticks"
    }
   ],
   "note": "細かな条件や最新の運用は、教則と国土交通省の案内で確認してください。"
@@ -5026,8 +5074,193 @@ function explWithHint(q, order){
   h+=compareBlock(q, order);
   if(konkyo)h+=`<div class="expl" style="margin-top:8px">${fmt(konkyo)}</div>`;
   h+=photoBlock(q);
+  h+=stickExplBlock(q);
   return h;
 }
+
+/** 操縦の図解（スティック）。isStickRelated / stickDiagramHtml / stickExplBlock */
+/** 操縦の図解：送信機スティック（モード1/2）と回転翼の動き。教則4.4 p.44・4.1 p.36。 */
+var STICK_COLORS={thr:'#2e7d32',rud:'#6a1b9a',ele:'#1565c0',ail:'#e65100'};
+var STICK_KYOSOKU_URL='https://www.mlit.go.jp/common/002010810.pdf';
+
+function isStickRelated(q){
+  if(!q)return false;
+  const ch=q.choices||{};
+  const vals=(ch&&typeof ch==='object'&&!Array.isArray(ch))?Object.values(ch):(ch||[]);
+  const t=[q.question||'',q.explanation||'',q.hint||''].concat(vals).join('\n');
+  if(/スロットル|ラダー|エレベーター|エルロン|スティック|操縦桿/.test(t))return true;
+  if(/モード\s*[１２12]/.test(t))return true;
+  if(/ピッチ|ヨー/.test(t))return true;
+  // 「コントロール」内の「ロール」は除外
+  if(/(?<!ント)ロール/.test(t))return true;
+  return false;
+}
+function stickExplBlock(q){
+  if(!isStickRelated(q))return '';
+  return `<div class="stick-expl">${stickDiagramHtml(true)}</div>`;
+}
+function showStickMode(id, mode){
+  const root=document.getElementById(id);
+  if(!root)return;
+  const m=String(mode);
+  root.querySelectorAll('[data-stk-mode]').forEach(p=>{p.hidden=p.getAttribute('data-stk-mode')!==m;});
+  root.querySelectorAll('.stick-tab').forEach(b=>{
+    const on=b.getAttribute('data-stk-tab')===m;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-selected',on?'true':'false');
+  });
+}
+function _stkEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function _stkMarker(id,color){
+  return `<marker id="${id}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="${color}"/></marker>`;
+}
+function _stkTxSvg(id, mode){
+  const C=STICK_COLORS;
+  const is2=String(mode)==='2';
+  const L=is2
+    ?{u:{c:C.thr,n:'スロットル',s:'上昇'},d:{c:C.thr,n:'スロットル',s:'降下'},l:{c:C.rud,n:'ラダー',s:'左旋回'},r:{c:C.rud,n:'ラダー',s:'右旋回'}}
+    :{u:{c:C.ele,n:'エレベーター',s:'前進'},d:{c:C.ele,n:'エレベーター',s:'後退'},l:{c:C.rud,n:'ラダー',s:'左旋回'},r:{c:C.rud,n:'ラダー',s:'右旋回'}};
+  const R=is2
+    ?{u:{c:C.ele,n:'エレベーター',s:'前進'},d:{c:C.ele,n:'エレベーター',s:'後退'},l:{c:C.ail,n:'エルロン',s:'左移動'},r:{c:C.ail,n:'エルロン',s:'右移動'}}
+    :{u:{c:C.thr,n:'スロットル',s:'上昇'},d:{c:C.thr,n:'スロットル',s:'降下'},l:{c:C.ail,n:'エルロン',s:'左移動'},r:{c:C.ail,n:'エルロン',s:'右移動'}};
+  const mid='m'+id+'m'+mode;
+  function stick(cx,cy,map,mk,side){
+    const r=28;
+    let h=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fafafa" stroke="#546e7a" stroke-width="2.5"/>`;
+    h+=`<circle cx="${cx}" cy="${cy}" r="8" fill="#78909c" stroke="#37474f" stroke-width="1.5"/>`;
+    h+=`<line x1="${cx-16}" y1="${cy}" x2="${cx+16}" y2="${cy}" stroke="#cfd8dc" stroke-width="1"/>`;
+    h+=`<line x1="${cx}" y1="${cy-16}" x2="${cx}" y2="${cy+16}" stroke="#cfd8dc" stroke-width="1"/>`;
+    const rays=[
+      {k:'u',x1:cx,y1:cy-r-2,x2:cx,y2:cy-r-30,nx:cx,ny:cy-r-52,sx:cx,sy:cy-r-40,anchor:'middle'},
+      {k:'d',x1:cx,y1:cy+r+2,x2:cx,y2:cy+r+30,nx:cx,ny:cy+r+44,sx:cx,sy:cy+r+56,anchor:'middle'},
+      {k:'l',x1:cx-r-2,y1:cy,x2:cx-r-28,y2:cy,nx:side==='L'?8:cx-r-16,ny:cy-11,sx:side==='L'?8:cx-r-16,sy:cy+12,anchor:side==='L'?'start':'middle'},
+      {k:'r',x1:cx+r+2,y1:cy,x2:cx+r+28,y2:cy,nx:side==='R'?352:cx+r+16,ny:cy-11,sx:side==='R'?352:cx+r+16,sy:cy+12,anchor:side==='R'?'end':'middle'}
+    ];
+    rays.forEach(a=>{
+      const m=map[a.k];
+      h+=`<line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}" stroke="${m.c}" stroke-width="3" marker-end="url(#${mk}-${a.k})"/>`;
+      h+=`<text x="${a.nx}" y="${a.ny}" text-anchor="${a.anchor}" font-size="11" font-weight="700" font-family="sans-serif" fill="${m.c}">${m.n}</text>`;
+      h+=`<text x="${a.sx}" y="${a.sy}" text-anchor="${a.anchor}" font-size="10" font-family="sans-serif" fill="${m.c}">${m.s}</text>`;
+    });
+    return h;
+  }
+  let svg=`<svg class="stick-svg" viewBox="0 0 360 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="モード${mode}の送信機。左スティックと右スティックの割り当て">`;
+  svg+=`<defs>`;
+  ['u','d','l','r'].forEach(k=>{
+    svg+=_stkMarker(`${mid}-L-${k}`,L[k].c);
+    svg+=_stkMarker(`${mid}-R-${k}`,R[k].c);
+  });
+  svg+=`</defs>`;
+  svg+=`<rect x="1" y="1" width="358" height="288" rx="14" fill="#f7fbff" stroke="#bbdefb" stroke-width="2"/>`;
+  svg+=`<text x="180" y="20" text-anchor="middle" font-size="14" font-weight="700" font-family="sans-serif" fill="#0d47a1">送信機（モード${mode}・回転翼）</text>`;
+  svg+=`<text x="100" y="38" text-anchor="middle" font-size="12" font-weight="700" font-family="sans-serif" fill="#37474f">左スティック</text>`;
+  svg+=`<text x="260" y="38" text-anchor="middle" font-size="12" font-weight="700" font-family="sans-serif" fill="#37474f">右スティック</text>`;
+  svg+=stick(100,155,L,mid+'-L','L');
+  svg+=stick(260,155,R,mid+'-R','R');
+  svg+=`</svg>`;
+  return svg;
+}
+function _stkQuadTop(cx,cy,rot,color,opts){
+  // X-type quad, nose up (-y). rot in degrees.
+  const arms=28, body=9, rotor=8;
+  let h=`<g transform="translate(${cx},${cy}) rotate(${rot||0})">`;
+  h+=`<line x1="${-arms}" y1="${-arms}" x2="${arms}" y2="${arms}" stroke="#546e7a" stroke-width="3" stroke-linecap="round"/>`;
+  h+=`<line x1="${arms}" y1="${-arms}" x2="${-arms}" y2="${arms}" stroke="#546e7a" stroke-width="3" stroke-linecap="round"/>`;
+  [[-arms,-arms],[arms,-arms],[-arms,arms],[arms,arms]].forEach(p=>{
+    h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${rotor}" fill="#eceff1" stroke="#455a64" stroke-width="1.6"/>`;
+    h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#78909c"/>`;
+  });
+  h+=`<circle cx="0" cy="2" r="${body}" fill="#37474f"/>`;
+  h+=`<polygon points="0,-22 6,-7 -6,-7" fill="#37474f"/>`;
+  h+=`</g>`;
+  return h;
+}
+function _stkPlaneSvgs(id){
+  const C=STICK_COLORS;
+  // スロットル：側面図 上昇・降下
+  let thr=`<svg class="stick-svg" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${_stkMarker(id+'-tu',C.thr)}${_stkMarker(id+'-td',C.thr)}</defs>`;
+  thr+=`<line x1="38" y1="62" x2="122" y2="62" stroke="#546e7a" stroke-width="3" stroke-linecap="round"/>`;
+  thr+=`<rect x="68" y="54" width="24" height="16" rx="4" fill="#37474f"/>`;
+  thr+=`<circle cx="48" cy="62" r="9" fill="#eceff1" stroke="#455a64" stroke-width="1.6"/>`;
+  thr+=`<circle cx="112" cy="62" r="9" fill="#eceff1" stroke="#455a64" stroke-width="1.6"/>`;
+  thr+=`<line x1="48" y1="71" x2="44" y2="82" stroke="#78909c" stroke-width="2"/><line x1="48" y1="71" x2="52" y2="82" stroke="#78909c" stroke-width="2"/>`;
+  thr+=`<line x1="112" y1="71" x2="108" y2="82" stroke="#78909c" stroke-width="2"/><line x1="112" y1="71" x2="116" y2="82" stroke="#78909c" stroke-width="2"/>`;
+  thr+=`<line x1="80" y1="48" x2="80" y2="16" stroke="${C.thr}" stroke-width="3" marker-end="url(#${id}-tu)"/>`;
+  thr+=`<text x="96" y="22" font-size="11" font-weight="700" font-family="sans-serif" fill="${C.thr}">上昇</text>`;
+  thr+=`<line x1="80" y1="86" x2="80" y2="110" stroke="${C.thr}" stroke-width="3" marker-end="url(#${id}-td)"/>`;
+  thr+=`<text x="96" y="108" font-size="11" font-weight="700" font-family="sans-serif" fill="${C.thr}">降下</text>`;
+  thr+=`</svg>`;
+  // ラダー：上面図 ヨー
+  let rud=`<svg class="stick-svg" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+  rud+=`<defs>${_stkMarker(id+'-rl',C.rud)}${_stkMarker(id+'-rr',C.rud)}</defs>`;
+  rud+=_stkQuadTop(80,64,0,C.rud);
+  rud+=`<path d="M48,36 A44,44 0 0 0 28,78" fill="none" stroke="${C.rud}" stroke-width="2.5" marker-end="url(#${id}-rl)"/>`;
+  rud+=`<path d="M112,36 A44,44 0 0 1 132,78" fill="none" stroke="${C.rud}" stroke-width="2.5" marker-end="url(#${id}-rr)"/>`;
+  rud+=`<text x="14" y="114" font-size="11" font-weight="700" font-family="sans-serif" fill="${C.rud}">左旋回</text>`;
+  rud+=`<text x="146" y="114" text-anchor="end" font-size="11" font-weight="700" font-family="sans-serif" fill="${C.rud}">右旋回</text>`;
+  rud+=`</svg>`;
+  // エレベーター：上面図 前進・後退
+  let ele=`<svg class="stick-svg" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${_stkMarker(id+'-eu',C.ele)}${_stkMarker(id+'-ed',C.ele)}</defs>`;
+  ele+=_stkQuadTop(80,64,0,C.ele);
+  ele+=`<line x1="80" y1="26" x2="80" y2="8" stroke="${C.ele}" stroke-width="3" marker-end="url(#${id}-eu)"/>`;
+  ele+=`<text x="92" y="16" font-size="11" font-weight="700" font-family="sans-serif" fill="${C.ele}">前進</text>`;
+  ele+=`<line x1="80" y1="102" x2="80" y2="114" stroke="${C.ele}" stroke-width="3" marker-end="url(#${id}-ed)"/>`;
+  ele+=`<text x="92" y="114" font-size="11" font-weight="700" font-family="sans-serif" fill="${C.ele}">後退</text>`;
+  ele+=`</svg>`;
+  // エルロン：上面図 左右移動
+  let ail=`<svg class="stick-svg" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${_stkMarker(id+'-al',C.ail)}${_stkMarker(id+'-ar',C.ail)}</defs>`;
+  ail+=_stkQuadTop(80,62,0,C.ail);
+  ail+=`<line x1="36" y1="62" x2="10" y2="62" stroke="${C.ail}" stroke-width="3" marker-end="url(#${id}-al)"/>`;
+  ail+=`<line x1="124" y1="62" x2="150" y2="62" stroke="${C.ail}" stroke-width="3" marker-end="url(#${id}-ar)"/>`;
+  ail+=`<text x="10" y="52" font-size="11" font-weight="700" font-family="sans-serif" fill="${C.ail}">左移動</text>`;
+  ail+=`<text x="150" y="52" text-anchor="end" font-size="11" font-weight="700" font-family="sans-serif" fill="${C.ail}">右移動</text>`;
+  ail+=`</svg>`;
+  const cards=[
+    ['thr','スロットル','上昇・降下',thr],
+    ['rud','ラダー','機首の左右旋回（ヨー）',rud],
+    ['ele','エレベーター','前進・後退（ピッチ）',ele],
+    ['ail','エルロン','左右移動（ロール）',ail]
+  ];
+  let h=`<div class="stick-planes">`;
+  cards.forEach(c=>{
+    h+=`<figure class="stick-plane ${c[0]}"><h3>${c[1]}</h3>${c[3]}<p>${c[2]}</p></figure>`;
+  });
+  h+=`</div>`;
+  return h;
+}
+function stickDiagramHtml(compact){
+  const id='stk'+Math.random().toString(36).slice(2,9);
+  const lead=compact
+    ? '回転翼（マルチローター）のスティック割り当てです。色は上の送信機と下の機体で共通です。'
+    : '回転翼航空機（マルチローター）の場合の、送信機スティックと機体の動きです。色は送信機と機体の図で共通です。モードを切り替えて比べられます。';
+  let h=`<div class="stick-box" id="${id}">`;
+  if(compact)h+=`<p class="stick-h">🕹️ 操縦の図解</p><p class="stick-lead">${lead}</p>`;
+  else h+=`<p class="ref-lead">${lead}</p>`;
+  h+=`<div class="stick-tabs" role="tablist">`;
+  h+=`<button type="button" class="stick-tab on" role="tab" aria-selected="true" data-stk-tab="2" onclick="showStickMode('${id}',2)">モード2</button>`;
+  h+=`<button type="button" class="stick-tab" role="tab" aria-selected="false" data-stk-tab="1" onclick="showStickMode('${id}',1)">モード1</button>`;
+  h+=`</div>`;
+  h+=`<div class="stick-panel" data-stk-mode="2">${_stkTxSvg(id,2)}</div>`;
+  h+=`<div class="stick-panel" data-stk-mode="1" hidden>${_stkTxSvg(id,1)}</div>`;
+  h+=`<div class="stick-legend">`;
+  h+=`<p class="stick-lg thr"><b>スロットル</b>上昇・降下</p>`;
+  h+=`<p class="stick-lg rud"><b>ラダー</b>機首の左右旋回（ヨー）</p>`;
+  h+=`<p class="stick-lg ele"><b>エレベーター</b>前進・後退（ピッチ）</p>`;
+  h+=`<p class="stick-lg ail"><b>エルロン</b>左右移動（ロール）</p>`;
+  h+=`</div>`;
+  h+=`<p class="small" style="margin:0 0 4px">同じ色の矢印は、スティックを倒したときの機体の動きです（回転翼）。</p>`;
+  h+=_stkPlaneSvgs(id);
+  h+=`<p class="stick-memo"><b>覚え方：</b>「ラー左、エル右。モード2は左スロ、モード1は右スロ。」左右の操作はどちらのモードも同じで、ラダーは左スティック、エルロンは右スティック。上下だけが入れ替わります。モード2は左手で上げ下げ（スロットル）、モード1は右手で上げ下げです。</p>`;
+  h+=`<details class="stick-fixed"${compact?'':' open'}><summary>飛行機（固定翼）の場合</summary>`;
+  h+=`<p>スティックの割り当て（どのスティックの上下・左右か）は回転翼と同じです。ただし教則では、機体の動きの意味が異なります。</p>`;
+  h+=`<p>・スロットル：プロペラの推力の増減（機体の速度変化）<br>・エレベーター：ピッチ方向の操作（機体の上昇・降下）。回転翼の「前後移動」とは違います。<br>・エルロン：ロール方向の操作（機体の左右旋回）。回転翼の「左右移動」とは違います。<br>・ラダー：ヨー方向の操作（機首の左右旋回）</p>`;
+  h+=`<p>また教則4.3（p.38）では、飛行機の舵面として、エレベーターは水平尾翼の昇降舵、エルロンは主翼の補助翼、ラダーは垂直尾翼の方向舵、と説明されています。</p>`;
+  h+=`</details>`;
+  h+=`<p class="stick-cite">出典：国土交通省「無人航空機の飛行の安全に関する教則（第5版）」4.4「送信機」（3）送信機の操縦と機能（本文p.44）。用語の意味は同4.1「回転翼航空機（マルチローター）と機体の動き」（本文p.36）。<br><a href="${STICK_KYOSOKU_URL}" target="_blank" rel="noopener noreferrer">教則PDF（国交省）</a></p>`;
+  h+=`</div>`;
+  return h;
+}
+
 /** 選択肢の見分け方（答えたあとだけ）。表示順・表示記号は order に合わせる。 */
 function cmpPhoto(p){
   if(!p)return null;
@@ -5136,6 +5369,7 @@ function showRefTable(){
       });
       h+=`</div>`;
     }
+    if(s.render==='sticks')h+=stickDiagramHtml(false);
     if(s.note)h+=`<p class="ref-note">${esc(s.note)}</p>`;
     h+=`</div>`;
   });

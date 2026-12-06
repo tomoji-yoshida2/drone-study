@@ -24,3 +24,5 @@ python3 tools/verify.py          # 390×844 の Playwright 確認（shots/ に�
 - テンプレートそのままの状態：`git checkout before-port -- index.html`
 - 移植後（パスワードなし）：`git checkout after-port -- index.html`
 - パスワード付き：`git checkout after-pw -- index.html`
+- 操縦の図解を入れる前：`git checkout before-sticks -- index.html`
+- 操縦の図解入り：`git checkout after-sticks -- index.html`
